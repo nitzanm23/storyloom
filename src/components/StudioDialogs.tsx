@@ -1,5 +1,5 @@
 /**
- * Storyloom: dialogs.
+ * StoryLoom: dialogs.
  *
  * The field guide, the new-story form, and the confirmations that replace work: loading the demo
  * over the open story and restarting an adventure.

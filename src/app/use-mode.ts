@@ -1,5 +1,5 @@
 /**
- * Storyloom: current screen.
+ * StoryLoom: current screen.
  *
  * Which of the three screens the address shows, for the parts of the layout that change with it.
  */

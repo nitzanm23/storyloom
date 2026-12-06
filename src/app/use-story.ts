@@ -1,5 +1,5 @@
 /**
- * Storyloom: the open story.
+ * StoryLoom: the open story.
  *
  * Holds the story being edited and played, with its undo history, and saves every new version
  * through the story repository as it is made. If the saved story could not be read when the page
@@ -34,6 +34,7 @@ export interface StoryState {
   loadError: string;
 }
 
+/** The open story with undo history, saved through `repository` after every change. */
 export function useStory(repository: StoryRepository): StoryState {
   const [initial] = useState(() => {
     const loaded = repository.load();

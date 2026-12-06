@@ -1,5 +1,5 @@
 /**
- * Storyloom: ESLint config.
+ * StoryLoom: ESLint config.
  *
  * Recommended JavaScript and TypeScript rules, the rules of React hooks, and Prettier handling
  * formatting.

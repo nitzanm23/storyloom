@@ -1,5 +1,5 @@
 /**
- * Storyloom: story panel.
+ * StoryLoom: story panel.
  *
  * Whether the story is ready to play (and what to fix if not), its title, introduction, goal,
  * opening light, and starting point, and the story file: new, import, export, and the demo.

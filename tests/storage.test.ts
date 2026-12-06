@@ -1,5 +1,5 @@
 /**
- * Storyloom: storage tests.
+ * StoryLoom: storage tests.
  *
  * Saving and loading in the browser, reading story files, and the import checks that reject broken
  * or unsafe stories without touching the open one.

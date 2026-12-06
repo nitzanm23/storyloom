@@ -1,5 +1,5 @@
 /**
- * Storyloom: 3D world component.
+ * StoryLoom: 3D world component.
  *
  * The bridge between React and the world engine. It creates the engine once when it mounts, sends it
  * every new state, forwards its events, and disposes of it when it unmounts. This module and Three.js

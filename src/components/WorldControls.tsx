@@ -1,5 +1,5 @@
 /**
- * Storyloom: world controls.
+ * StoryLoom: world controls.
  *
  * Day or night, and back to the starting view, beside the field guide in the header. Each story
  * opens in its own light; the player's choice lasts until the story's light changes.

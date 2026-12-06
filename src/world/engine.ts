@@ -1,5 +1,5 @@
 /**
- * Storyloom: world engine.
+ * StoryLoom: world engine.
  *
  * Puts the 3D world together and runs it: the renderer, camera, light, landscape, ambience, player,
  * story objects, labels, and input, then one animation loop that moves everything and draws a frame.

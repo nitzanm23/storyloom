@@ -1,5 +1,5 @@
 /**
- * Storyloom: camera.
+ * StoryLoom: camera.
  *
  * A perspective camera that orbits the island. The player can drag to look around and scroll to zoom
  * within limits that keep the island in view. On wide screens the view shifts right to leave room

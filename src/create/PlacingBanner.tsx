@@ -1,5 +1,5 @@
 /**
- * Storyloom: placing instructions.
+ * StoryLoom: placing instructions.
  *
  * While an object or the starting point is being placed or moved, a banner at the top says what
  * the next click on the island will do, with a way to cancel. Escape cancels too.

@@ -1,5 +1,5 @@
 /**
- * Storyloom: create screen.
+ * StoryLoom: create screen.
  *
  * The island fills the screen. The toolbar at the bottom opens one thing at a time: the add tray,
  * the objects, an object's editor, or the story. Choosing an object on the island shows its quick

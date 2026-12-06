@@ -1,5 +1,5 @@
 /**
- * Storyloom: 3D error.
+ * StoryLoom: 3D error.
  *
  * Shown when the 3D view cannot start or the browser takes it away. The story is saved, so a reload
  * is always safe.

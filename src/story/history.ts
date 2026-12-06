@@ -1,5 +1,5 @@
 /**
- * Storyloom: undo history.
+ * StoryLoom: undo history.
  *
  * Keeps the last 60 versions of a story so every edit can be undone and redone. Each version is a
  * whole immutable story, so undo is simply stepping back to the previous one.

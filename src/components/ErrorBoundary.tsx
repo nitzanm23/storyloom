@@ -1,5 +1,5 @@
 /**
- * Storyloom: error boundary.
+ * StoryLoom: error boundary.
  *
  * Catches an unexpected error anywhere in the app and shows a calm recovery screen instead of a blank
  * page. The story is saved in the browser, so reloading brings it back.
@@ -19,7 +19,7 @@ export class ErrorBoundary extends Component<
 
   componentDidCatch(error: Error, info: ErrorInfo) {
     console.error(
-      "Storyloom could not render the workspace.",
+      "StoryLoom could not render the workspace.",
       error,
       info.componentStack,
     );
@@ -30,7 +30,7 @@ export class ErrorBoundary extends Component<
     return (
       <main className="recovery-screen">
         <div>
-          <p className="overline">✦ Storyloom</p>
+          <p className="overline">✦ StoryLoom</p>
           <h1>Let’s find our way back.</h1>
           <p>
             Something unexpected went wrong. Your last saved story is still
@@ -41,7 +41,7 @@ export class ErrorBoundary extends Component<
             className="solid-button"
             onClick={() => location.reload()}
           >
-            Reload Storyloom
+            Reload StoryLoom
           </button>
         </div>
       </main>

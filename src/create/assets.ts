@@ -1,5 +1,5 @@
 /**
- * Storyloom: object shelf.
+ * StoryLoom: object shelf.
  *
  * What each object kind is called in the workshop, what it is for, the icon it is shown with, and
  * how each behavior is described.

@@ -1,5 +1,5 @@
 /**
- * Storyloom: objects panel.
+ * StoryLoom: objects panel.
  *
  * Every object on the island, with what it does. Choosing one opens it for editing; so does
  * choosing it on the island and pressing Edit.

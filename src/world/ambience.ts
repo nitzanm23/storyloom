@@ -1,5 +1,5 @@
 /**
- * Storyloom: ambience.
+ * StoryLoom: ambience.
  *
  * The life around the island: drifting clouds below it, birds circling above, fireflies that glow
  * brighter at night, and stars that appear as the sky darkens.

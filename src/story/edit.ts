@@ -1,5 +1,5 @@
 /**
- * Storyloom: story edits.
+ * StoryLoom: story edits.
  *
  * Every change the workshop makes to a story, as a pure function that returns a new story. Deleting
  * an object or a node also clears every reference to it, so an edit can never leave a broken link

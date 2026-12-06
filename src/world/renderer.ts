@@ -1,5 +1,5 @@
 /**
- * Storyloom: renderer.
+ * StoryLoom: renderer.
  *
  * Draws the scene with WebGL 2 when the browser has it. Without WebGL (some locked-down or very old
  * devices), it falls back to Three.js's SVG renderer: no shadows and fewer frames, but the island

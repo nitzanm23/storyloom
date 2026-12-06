@@ -1,5 +1,5 @@
 /**
- * Storyloom: bottom bar.
+ * StoryLoom: bottom bar.
  *
  * The open story's title on the left and the portfolio credit on the right.
  */
@@ -18,14 +18,14 @@ export function BottomBar() {
         <span>
           {story.title}
           <small>
-            {mode === "create" ? "Building the story" : "A Storyloom adventure"}
+            {mode === "create" ? "Building the story" : "A StoryLoom adventure"}
           </small>
         </span>
       </p>
       <div className="credit">
         <p>Story workshop · Portfolio demonstration</p>
         <p>
-          &copy; {new Date().getFullYear()} Storyloom. Built by{" "}
+          &copy; {new Date().getFullYear()} StoryLoom. Built by{" "}
           <a
             className="credit-link"
             href="https://nm-dev.com"

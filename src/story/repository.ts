@@ -1,5 +1,5 @@
 /**
- * Storyloom: story storage.
+ * StoryLoom: story storage.
  *
  * Where the open story is saved. The rest of the app only knows the StoryRepository interface, so a
  * different store, such as a server, can replace this browser one without changing any component.

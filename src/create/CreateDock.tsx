@@ -1,5 +1,5 @@
 /**
- * Storyloom: creating toolbar.
+ * StoryLoom: creating toolbar.
  *
  * The few things a builder needs, always in the same place at the bottom of the screen: add an
  * object, see the objects, the story (with whether it is ready to play), and undo or redo.

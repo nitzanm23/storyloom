@@ -1,5 +1,5 @@
 /**
- * Storyloom: story check.
+ * StoryLoom: story check.
  *
  * Finds the problems that would stop a story from being played or finished: missing endings, links to
  * objects or flags that do not exist, puzzles without a valid code, and dialogue that can never be

@@ -1,5 +1,5 @@
 /**
- * Storyloom: object editor.
+ * StoryLoom: object editor.
  *
  * Editing one object, simplest first: its name, what it does, and its words (a conversation, a
  * note, a puzzle, or an ending). Conditions and rewards, and its size and turn, are folded away

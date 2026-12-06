@@ -1,5 +1,5 @@
 /**
- * Storyloom: Vite config.
+ * StoryLoom: Vite config.
  *
  * Build settings and the PWA: manifest, icons, and the precached app. DEPLOY_BASE sets the base
  * path, such as /storyloom/ on GitHub Pages.
@@ -24,8 +24,8 @@ export default defineConfig({
       ],
       manifest: {
         id: "./",
-        name: "Storyloom - Build a world. Tell your story.",
-        short_name: "Storyloom",
+        name: "StoryLoom - Build a world. Tell your story.",
+        short_name: "StoryLoom",
         description:
           "Build a little 3D island, write branching conversations, puzzles, and endings, then play your story.",
         theme_color: "#d3e3df",

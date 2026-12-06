@@ -1,5 +1,5 @@
 /**
- * Storyloom: story tests.
+ * StoryLoom: story tests.
  *
  * The demo story and the rules of play: proximity, conditions, both routes to the two endings, the
  * sigil puzzle, collectibles, and the story check that blocks a playtest.

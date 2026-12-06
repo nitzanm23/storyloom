@@ -1,5 +1,5 @@
 /**
- * Storyloom: island layout.
+ * StoryLoom: island layout.
  *
  * The fixed landscape every story is told on, as plain numbers: the main island, the small islet and
  * the bridge between them, the pond and trees the player walks around, and the path finder that

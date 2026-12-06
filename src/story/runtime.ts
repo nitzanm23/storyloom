@@ -1,5 +1,5 @@
 /**
- * Storyloom: story runtime.
+ * StoryLoom: story runtime.
  *
  * The rules of play. Each function takes the story and the current session and returns the next
  * session: reaching an object, choosing in a conversation, entering a puzzle sequence, closing a

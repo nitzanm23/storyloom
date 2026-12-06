@@ -1,5 +1,5 @@
 /**
- * Storyloom: 3D models.
+ * StoryLoom: 3D models.
  *
  * Every low-poly model in the world, built from Three.js primitives (cylinders, cones, spheres,
  * boxes) with flat-shaded materials. No model files are loaded, so the world draws instantly and the

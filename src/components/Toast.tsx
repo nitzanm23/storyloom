@@ -1,5 +1,5 @@
 /**
- * Storyloom: messages.
+ * StoryLoom: messages.
  *
  * One short message at a time at the bottom of the screen: a hint, a confirmation, or what happened
  * in the story. It stays longer the longer it is, then disappears, and it is announced to screen

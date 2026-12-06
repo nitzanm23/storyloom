@@ -1,5 +1,5 @@
 /**
- * Storyloom: copy test.
+ * StoryLoom: copy test.
  *
  * App text and the README use short hyphens, never en or em dashes.
  */

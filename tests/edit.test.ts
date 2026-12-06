@@ -1,5 +1,5 @@
 /**
- * Storyloom: editing tests.
+ * StoryLoom: editing tests.
  *
  * Every workshop edit as a pure function: adding, copying, and deleting objects without leaving
  * broken links, editing conversations, cleaning typed fields, and the undo history.

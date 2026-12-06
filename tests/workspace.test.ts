@@ -1,5 +1,5 @@
 /**
- * Storyloom: workspace tests.
+ * StoryLoom: workspace tests.
  *
  * The screen state reducer: selecting and editing objects, one panel at a time, placing and moving,
  * a new playthrough, a replaced story, the journal, and the time of day each theme opens with.

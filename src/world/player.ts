@@ -1,5 +1,5 @@
 /**
- * Storyloom: the player.
+ * StoryLoom: the player.
  *
  * The walking character and how it moves: along a planned path after a click, or directly with the
  * WASD and arrow keys. Walking toward a story object remembers it as the goal, and arriving close

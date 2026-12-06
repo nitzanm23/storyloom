@@ -1,5 +1,5 @@
 /**
- * Storyloom: workspace state.
+ * StoryLoom: workspace state.
  *
  * Everything about the screen that is not the story or the playthrough: which object is selected,
  * what is being placed or moved, which creating panel is open, whether the journal is open, which
@@ -71,6 +71,7 @@ export function initialWorkspace(
   };
 }
 
+/** Applies one change to the workspace. */
 export function workspaceReducer(
   state: Workspace,
   action: WorkspaceAction,

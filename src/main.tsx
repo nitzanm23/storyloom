@@ -1,5 +1,5 @@
 /**
- * Storyloom: entry point.
+ * StoryLoom: entry point.
  *
  * Loads the fonts and styles and renders the app, with the story stored in this browser.
  */

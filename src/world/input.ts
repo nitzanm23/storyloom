@@ -1,5 +1,5 @@
 /**
- * Storyloom: pointer and keyboard input.
+ * StoryLoom: pointer and keyboard input.
  *
  * Turns clicks on the 3D view into ground positions and story objects, and keeps track of the
  * movement keys being held. A press that moves more than a few pixels is a drag to look around, not

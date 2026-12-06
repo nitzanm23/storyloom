@@ -1,5 +1,5 @@
 /**
- * Storyloom: the demo story.
+ * StoryLoom: the demo story.
  *
  * "The Lanternkeeper's Promise": a complete story with branching dialogue, two collectibles, a sigil
  * puzzle, and two endings. It is what a first visit opens, and Load demo brings it back.
@@ -7,6 +7,7 @@
 
 import { makeEntity, type Story } from "./model";
 
+/** The Lanternkeeper's Promise: two routes, a sigil puzzle, and two endings. */
 export const demoStory: Story = {
   version: 1,
   id: "lanternkeepers-promise",

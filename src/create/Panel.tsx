@@ -1,5 +1,5 @@
 /**
- * Storyloom: creating panel.
+ * StoryLoom: creating panel.
  *
  * The frame for editing an object, the objects list, and the story: a heading with an optional way
  * back and a Done button. It sits on the right on wide screens, beside the island, and fills the

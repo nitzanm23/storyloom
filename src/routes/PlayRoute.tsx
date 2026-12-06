@@ -1,5 +1,5 @@
 /**
- * Storyloom: play screen.
+ * StoryLoom: play screen.
  *
  * Starts a fresh playthrough whenever the screen opens, then shows the adventure card, any open
  * conversation or puzzle, and the ending. A story with errors cannot be played: the workshop opens

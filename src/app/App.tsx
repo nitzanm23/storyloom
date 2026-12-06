@@ -1,5 +1,5 @@
 /**
- * Storyloom: routes.
+ * StoryLoom: routes.
  *
  * Three screens share one studio layout and one 3D world: the welcome screen (/), playing the story
  * (/play), and the workshop (/create). The router uses the address's hash (#/play) because GitHub

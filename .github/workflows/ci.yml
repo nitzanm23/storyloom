@@ -1,4 +1,4 @@
-# CI/CD for Storyloom
+# CI/CD for StoryLoom
 #
 # On every push to main:  check, build and validate  ->  package dist/  ->  deploy to GitHub Pages
 # On every pull request:  check, build and validate only (nothing is published)

@@ -1,5 +1,5 @@
 /**
- * Storyloom: landscape.
+ * StoryLoom: landscape.
  *
  * The fixed island every story shares: the floating main island and its rocks, the islet and the
  * bridge to it, the paths, the pond with its ripples, the stream and waterfall, trees, flowers,

@@ -1,5 +1,5 @@
 /**
- * Storyloom: story file parser.
+ * StoryLoom: story file parser.
  *
  * Turns unknown data, from an imported file or saved progress, into a Story the app can trust. Every
  * field is checked for its type, length, and range, every id for its format, and every position for
@@ -27,7 +27,7 @@ import {
 export class StoryFormatError extends Error {
   constructor() {
     super(
-      "This file is not a valid Storyloom story. Check its format and limits.",
+      "This file is not a valid StoryLoom story. Check its format and limits.",
     );
     this.name = "StoryFormatError";
   }

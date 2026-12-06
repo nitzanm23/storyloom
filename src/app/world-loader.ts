@@ -1,5 +1,5 @@
 /**
- * Storyloom: loading the 3D world.
+ * StoryLoom: loading the 3D world.
  *
  * Three.js and the world load only when they are needed: when the visitor heads to Play or Create.
  * Pointing at those links starts the download early, so the island is usually ready on arrival.

@@ -1,5 +1,5 @@
 /**
- * Storyloom: build check.
+ * StoryLoom: build check.
  *
  * Runs after "vite build" (npm run build) and fails the build if the app shell, brand assets, the
  * island picture, fonts, manifest, or service worker are missing from dist/, if the 3D code is no

@@ -1,5 +1,5 @@
 /**
- * Storyloom: story objects in the world.
+ * StoryLoom: story objects in the world.
  *
  * Draws the objects a story places on the island, rebuilding them only when an object is added,
  * removed, moved, resized, or renamed. In Create mode it also shows a ring under the selected object

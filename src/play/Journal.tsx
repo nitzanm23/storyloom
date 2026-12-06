@@ -1,5 +1,5 @@
 /**
- * Storyloom: adventure journal.
+ * StoryLoom: adventure journal.
  *
  * The story's title and goal, the satchel of collected items, and Places & people: every object the
  * player can visit, with a hint about what it needs. Choosing a place walks the player there, so the

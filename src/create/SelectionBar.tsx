@@ -1,5 +1,5 @@
 /**
- * Storyloom: quick actions.
+ * StoryLoom: quick actions.
  *
  * When an object is chosen on the island, a small card above the toolbar names it and offers what
  * people do most: edit it, move it, copy it, or delete it.

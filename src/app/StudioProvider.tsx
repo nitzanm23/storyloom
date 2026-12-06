@@ -1,5 +1,5 @@
 /**
- * Storyloom: studio state.
+ * StoryLoom: studio state.
  *
  * One provider holds everything the screens share: the story and its history, the current
  * playthrough, the workspace, and a handle to the 3D world. Components read it with useStudio() and
@@ -44,6 +44,7 @@ import {
   type WorkspaceAction,
 } from "./workspace";
 
+// --- Types ---
 export interface PlayActions {
   interact(id: string, position: Point): void;
   choose(choiceId: string): void;
@@ -72,6 +73,7 @@ export interface Studio extends StoryState {
   importFile(file: File): Promise<void>;
 }
 
+// --- Context ---
 const StudioContext = createContext<Studio | null>(null);
 
 /** The shared studio state. Must be used inside StudioProvider. */
@@ -85,6 +87,7 @@ export function useStudio(): Studio {
 const matches = (query: string) =>
   typeof matchMedia === "function" && matchMedia(query).matches;
 
+// --- Provider ---
 export function StudioProvider({
   repository,
   children,
@@ -110,6 +113,7 @@ export function StudioProvider({
   const [session, setSession] = useState(freshSession);
   const world = useRef<WorldHandle | null>(null);
 
+  // --- Messages and playthroughs ---
   const notify = useCallback(
     (text: string) => dispatch({ type: "toast", text }),
     [],
@@ -135,6 +139,7 @@ export function StudioProvider({
     [replace, notify],
   );
 
+  // --- Placing ---
   const placeAt = useCallback(
     (p: Point) => {
       const { placing, moving } = workspace;
@@ -167,6 +172,7 @@ export function StudioProvider({
     [workspace, story, edit, notify],
   );
 
+  // --- Files ---
   const importFile = useCallback(
     async (file: File) => {
       try {
@@ -185,6 +191,7 @@ export function StudioProvider({
     [replaceStory, notify],
   );
 
+  // --- Play ---
   const play = useMemo<PlayActions>(() => {
     // Each step of play replaces the previous hint, so the newest message is the one on screen
     const step = (next: (s: Session) => Session) => {

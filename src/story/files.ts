@@ -1,5 +1,5 @@
 /**
- * Storyloom: story files.
+ * StoryLoom: story files.
  *
  * Exporting a story as a .storyloom.json download and reading one back from a chosen file.
  */
