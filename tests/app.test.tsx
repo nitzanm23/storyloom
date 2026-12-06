@@ -146,7 +146,7 @@ test("the kind route plays to its ending with the keyboard and the sigil puzzle"
     screen.queryByRole("heading", { name: "Your story found its way." }),
     null,
   );
-  assert.ok(screen.getByText("Empty for now. Curiosity helps."));
+  assert.ok(screen.getByText("Empty for now."));
 });
 
 test("the quiet route reaches its ending, and the workshop still works afterwards", async () => {
@@ -162,6 +162,22 @@ test("the quiet route reaches its ending, and the workshop still works afterward
   // An ending pauses play, but never the island in the workshop
   await user.click(screen.getByRole("link", { name: /Create/ }));
   assert.equal(screen.getByTestId("world").dataset.paused, "false");
+});
+
+test("the journal restarts the adventure after asking, and can be closed", async () => {
+  const user = await visit("#/play");
+  await goTo(user, "Fern glimmer");
+  assert.ok(await screen.findByText(/✧ Fern glimmer/));
+  await user.click(
+    screen.getByRole("button", { name: "Restart the adventure" }),
+  );
+  const dialog = screen.getByRole("dialog");
+  await user.click(
+    within(dialog).getByRole("button", { name: "Restart the adventure" }),
+  );
+  assert.ok(screen.getByText("Empty for now."));
+  await user.click(screen.getByRole("button", { name: "Close the journal" }));
+  assert.ok(screen.getByRole("button", { name: /Journal/ }));
 });
 
 test("a locked place says what it needs", async () => {

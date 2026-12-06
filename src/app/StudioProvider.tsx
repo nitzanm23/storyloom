@@ -102,11 +102,7 @@ export function StudioProvider({
     undefined,
     // A saved story that could not be read is explained in the first message
     () => ({
-      ...initialWorkspace(
-        matches("(prefers-reduced-motion: reduce)"),
-        // The journal starts open where there is room beside the island
-        !matches("(max-width: 760px)"),
-      ),
+      ...initialWorkspace(matches("(prefers-reduced-motion: reduce)")),
       toast: storyState.loadError,
     }),
   );

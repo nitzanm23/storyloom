@@ -82,8 +82,11 @@ test("each theme opens in its own light until the player switches it", () => {
   assert.equal(nightFor(dusk, "moonlit"), 1);
 });
 
-test("reduced motion is respected, and the journal starts closed on phones", () => {
+test("reduced motion is respected, and the journal starts open", () => {
   assert.equal(initialWorkspace(true).reducedMotion, true);
-  assert.equal(initialWorkspace(false, true).journalOpen, true);
-  assert.equal(initialWorkspace(false, false).journalOpen, false);
+  assert.equal(initialWorkspace().journalOpen, true);
+  assert.equal(
+    reduce(initialWorkspace(), { type: "journal", open: false }).journalOpen,
+    false,
+  );
 });

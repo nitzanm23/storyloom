@@ -90,6 +90,8 @@
   left: 50%;
   z-index: 6;
   width: min(720px, calc(100% - 2 * var(--edge)));
+  max-height: calc(100svh - var(--header-h) - var(--footer-h) - 100px);
+  overflow-y: auto;
   padding: 14px 18px 16px;
   background: var(--glass-strong);
   transform: translateX(-50%);

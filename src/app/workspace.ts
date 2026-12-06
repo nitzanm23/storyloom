@@ -50,17 +50,14 @@ export type WorkspaceAction =
   | { type: "worldReady" }
   | { type: "worldError"; message: string };
 
-/** The workspace on load, respecting the system's reduced motion setting and the screen size. */
-export function initialWorkspace(
-  reducedMotion = false,
-  wide = true,
-): Workspace {
+/** The workspace on load, respecting the system's reduced motion setting. */
+export function initialWorkspace(reducedMotion = false): Workspace {
   return {
     selected: null,
     placing: null,
     moving: null,
     panel: null,
-    journalOpen: wide,
+    journalOpen: true,
     dialog: null,
     toast: "",
     night: null,

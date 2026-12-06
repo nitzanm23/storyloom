@@ -1,9 +1,11 @@
 /**
  * StoryLoom: smaller screens.
  *
- * Narrower desktops pull everything closer. On phones the island keeps the middle of the screen:
- * the header and footer shrink, the toolbar and add tray sit at the bottom, and the journal, the
- * editing panels, and story moments rise from the bottom as sheets, one at a time.
+ * Narrower desktops pull everything closer. On phones and upright tablets the journal becomes a short
+ * card under the island. On phones the header and footer shrink, the toolbar and add tray sit at the
+ * bottom, and the editing panels and story moments rise from the bottom as sheets. On the smallest
+ * phones the header shrinks to fit one row, and phones held sideways keep the desktop arrangement in
+ * a shorter frame.
  */
 
 /* ========== NARROW DESKTOP ========== */
@@ -20,8 +22,8 @@
     left: calc((100% - 404px) / 2);
   }
 
-  .journal {
-    width: 280px;
+  :root {
+    --journal-w: 280px;
   }
 }
 
@@ -148,8 +150,7 @@
     flex: 1 1 100%;
   }
 
-  /* Bottom sheets: the journal, the editing panels, and story moments */
-  .journal,
+  /* Bottom sheets: the editing panels and story moments */
   .panel {
     top: auto;
     right: 0;
@@ -163,22 +164,12 @@
     animation-name: rise;
   }
 
-  .journal {
-    max-height: 70svh;
-    padding: 16px 18px calc(var(--footer-h) + 12px);
-  }
-
   .panel {
     top: var(--header-h);
   }
 
   .journal-toggle {
     top: var(--header-h);
-  }
-
-  [data-moment="true"] .journal,
-  [data-moment="true"] .journal-toggle {
-    display: none;
   }
 
   .moment {
@@ -331,5 +322,250 @@
 @media (max-width: 760px) {
   [data-mode="create"] .toast-region {
     bottom: calc(var(--footer-h) + 176px);
+  }
+}
+
+/* ========== COMPACT JOURNAL ========== */
+/* Phones, and tablets held upright: a short card under the island, the places in one row */
+@media (max-width: 760px), (max-width: 980px) and (orientation: portrait) {
+  .journal {
+    top: auto;
+    right: var(--edge);
+    bottom: calc(var(--footer-h) + 8px);
+    left: var(--edge);
+    width: auto;
+    max-width: 640px;
+    max-height: none;
+    margin: 0 auto;
+    gap: 8px;
+    padding: 12px 14px 12px 16px;
+    overflow: hidden;
+    animation-name: rise;
+  }
+
+  .journal-heading {
+    margin: -4px -6px -6px 0;
+  }
+
+  .journal h2 {
+    overflow: hidden;
+    font-size: 21px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .journal-goal {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: 14px;
+    line-height: 1.45;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .satchel {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding-top: 0;
+    border-top: 0;
+    font-size: 14px;
+  }
+
+  .satchel h3 {
+    flex-shrink: 0;
+    margin: 0;
+  }
+
+  .satchel ul {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .satchel p {
+    font-size: 14px;
+  }
+
+  .places {
+    padding-top: 8px;
+  }
+
+  .places h3 {
+    display: none;
+  }
+
+  .places ul {
+    display: flex;
+    gap: 8px;
+    margin: 0 -14px 0 -16px;
+    padding: 0 14px 4px 16px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+  }
+
+  .places li {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+  }
+
+  .places button {
+    gap: 8px;
+    min-height: 52px;
+    max-width: 220px;
+    padding: 6px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--soft);
+  }
+
+  .places button span {
+    min-width: 0;
+  }
+
+  .places button span,
+  .places small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* A conversation, puzzle, or ending takes the journal's place */
+  [data-moment="true"] .journal,
+  [data-moment="true"] .journal-toggle {
+    display: none;
+  }
+
+  /* Messages while playing appear under the header, clear of the journal */
+  [data-mode="play"] .toast-region {
+    top: calc(var(--header-h) + 52px);
+    bottom: auto;
+  }
+}
+
+/* ========== SMALLEST PHONES ========== */
+/* Under 420 px everything in the header gets a little smaller, so it all fits on one row */
+@media (max-width: 420px) {
+  .studio-header {
+    gap: 6px;
+  }
+
+  .brand-mark {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+  }
+
+  .mode-switch a {
+    gap: 4px;
+    min-height: 32px;
+    padding: 0 9px;
+    font-size: 13px;
+  }
+
+  .mode-switch svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .header-actions {
+    gap: 4px;
+  }
+
+  .header-actions .round-button {
+    width: 32px;
+    height: 32px;
+  }
+
+  .header-actions svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .begin-button {
+    padding: 0 16px;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 340px) {
+  :root {
+    --edge: 8px;
+  }
+
+  .welcome h1 {
+    font-size: 28px;
+  }
+
+  .tray-row button {
+    flex-basis: 84px;
+  }
+}
+
+/* ========== PHONES HELD SIDEWAYS ========== */
+@media (max-height: 500px) and (orientation: landscape) {
+  :root {
+    --header-h: 64px;
+    --footer-h: 34px;
+  }
+
+  .studio-header {
+    top: 10px;
+  }
+
+  .welcome {
+    top: calc(var(--header-h) + 4px);
+    bottom: calc(var(--footer-h) + 8px);
+    gap: 10px;
+    padding: 18px 22px;
+    overflow-y: auto;
+    transform: none;
+    animation-name: rise;
+  }
+
+  .welcome h1 {
+    font-size: 30px;
+  }
+
+  .welcome-intro,
+  .welcome-footnote {
+    display: none;
+  }
+
+  .journal,
+  .panel {
+    top: var(--header-h);
+  }
+
+  .journal {
+    max-height: calc(100svh - var(--header-h) - var(--footer-h) - 12px);
+  }
+
+  .moment {
+    bottom: calc(var(--footer-h) + 6px);
+    max-height: calc(100svh - var(--header-h) - var(--footer-h) - 12px);
+    padding: 14px 18px;
+  }
+
+  .dock {
+    bottom: calc(var(--footer-h) + 6px);
+  }
+
+  .dock button {
+    min-height: 42px;
+  }
+
+  .tray,
+  .selection {
+    bottom: calc(var(--footer-h) + 64px);
+  }
+
+  .tray {
+    max-height: calc(100svh - var(--header-h) - var(--footer-h) - 74px);
+  }
+
+  .toast-region {
+    bottom: calc(var(--footer-h) + 64px);
   }
 }

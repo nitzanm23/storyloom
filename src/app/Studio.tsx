@@ -78,6 +78,9 @@ export function Studio() {
           ? "side"
           : undefined
       }
+      data-journal={
+        mode === "play" && workspace.journalOpen ? "open" : undefined
+      }
       data-moment={mode === "play" && (!!session.active || !!session.ending)}
     >
       <a className="skip-link" href="#main">
@@ -86,7 +89,7 @@ export function Studio() {
       {!workspace.worldReady && (
         <picture className="world-poster">
           <source
-            media="(max-width: 760px)"
+            media="(max-width: 760px), (orientation: portrait)"
             srcSet={`${poster}-mobile.webp`}
             width="780"
             height="1688"

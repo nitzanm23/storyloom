@@ -2,8 +2,9 @@
  * StoryLoom: camera.
  *
  * A perspective camera that orbits the island. The player can drag to look around and scroll to zoom
- * within limits that keep the island in view. On wide screens the view shifts right to leave room
- * for the panels on the left; on tall phone screens the field of view widens to fit the island.
+ * within limits that keep the island in view. The field of view widens on narrow screens so the whole
+ * island and its islet always fit across. On wide screens the view shifts right to leave room for the
+ * journal on the left; on upright screens it shifts up to leave room for the cards below.
  */
 
 import * as T from "three";
@@ -53,9 +54,16 @@ export function createCamera(
     const { width, height } = host.getBoundingClientRect();
     renderer.setSize(width, height);
     camera.aspect = width / Math.max(1, height);
-    camera.fov = camera.aspect < 0.8 ? 58 : 36;
+    // About 40 degrees across fits the island and the islet; never narrower than 36 degrees tall
+    const across = Math.tan(T.MathUtils.degToRad(20));
+    camera.fov = Math.min(
+      80,
+      Math.max(36, T.MathUtils.radToDeg(2 * Math.atan(across / camera.aspect))),
+    );
     if (camera.aspect > 1.1)
       camera.setViewOffset(width, height, -width * 0.08, 0, width, height);
+    else if (camera.aspect < 0.9)
+      camera.setViewOffset(width, height, 0, height * 0.13, width, height);
     else camera.clearViewOffset();
     camera.updateProjectionMatrix();
   });

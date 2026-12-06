@@ -48,7 +48,7 @@ It opens with a complete demo story, _The Lanternkeeper's Promise_, which has tw
 
 1. Press **Play** on the welcome screen. The island loads while you read; the moon button switches between day and night.
 2. Click the ground to walk, drag to look around, and scroll to zoom. You can also walk with **W A S D** or the arrow keys.
-3. Click a character or an object (or its name tag) to walk to it. The **Journal** holds your goal, your satchel, and **Places & people**: every place, with what it still needs, one tap away. On a phone it opens from a button, so the island stays in view.
+3. Click a character or an object (or its name tag) to walk to it. The **Journal** holds your goal, your satchel, and **Places & people**: every place, with what it still needs, one tap away. On wide screens it stands beside the island; on phones and upright tablets it is a short card under the island, with the places in one row.
 4. In a conversation, pick an answer with the mouse or the number keys **1** to **4**. Some answers need an item from your satchel or something you did earlier.
 5. A sigil puzzle takes the symbols in the right order: click them or press **1** to **4**, **Backspace** to remove the last one, and **Enter** to try. The clue is somewhere in the story.
 6. Reach an ending, then **Try another path** to play the other route.
@@ -72,7 +72,7 @@ The island stays in front of you the whole time. A toolbar at the bottom opens o
 - **Real walking:** Click-to-walk with A\* pathfinding around trees, rocks, and water, plus keyboard movement with collision. The player only interacts with what they have walked up to.
 - **Branching stories:** Conversations with up to 12 parts and four answers each; collectibles, story flags, sigil puzzles of 2 to 8 symbols, and any number of endings.
 - **Building made simple:** A toolbar opens one thing at a time: the add tray, the objects, an object's editor, or the story. Clicking an object on the island offers its quick actions, new story pieces open ready to write, and the rarer settings are folded away. Undo and redo cover up to 60 steps.
-- **One design for every screen:** On a phone the toolbar and tray sit at the bottom, editors and the journal rise as sheets, and nothing covers the island while you place things.
+- **One design for every screen, from 320 px up:** On phones the journal is a short card under the island, the toolbar and tray sit at the bottom, and editors and story moments rise as sheets; nothing covers the island while you place things. The camera widens its view on narrow screens so the whole island always fits, story moments center beside the journal on wide screens, and phones held sideways keep the desktop layout in a shorter frame.
 - **Story check:** Missing endings, links to deleted objects or parts, flags nothing sets, and puzzles without a valid code are listed before a playtest. A story with errors cannot be played until they are fixed.
 - **Import and export:** Stories travel as `.storyloom.json` files. Imports are checked field by field, and anything unexpected is rejected or dropped.
 - **Keyboard and screen readers:** Every action works from the keyboard, object name tags are real buttons, panels move focus to their title and close with Escape (keeping what was typed), and dialogs use the native `<dialog>`.
@@ -125,7 +125,7 @@ flowchart LR
 
 ## 🧪 Testing
 
-The project has **56 tests** written with [Vitest](https://vitest.dev/). Most suites run in Node against the pure story and island code; the app tests render the real React app in a simulated browser ([happy-dom](https://github.com/capricorn86/happy-dom)) with [Testing Library](https://testing-library.com/), with a stand-in for the 3D world, and use it like a player:
+The project has **57 tests** written with [Vitest](https://vitest.dev/). Most suites run in Node against the pure story and island code; the app tests render the real React app in a simulated browser ([happy-dom](https://github.com/capricorn86/happy-dom)) with [Testing Library](https://testing-library.com/), with a stand-in for the 3D world, and use it like a player:
 
 ```bash
 npm test
@@ -241,7 +241,7 @@ Every push and pull request runs [`ci.yml`](.github/workflows/ci.yml): `npm run 
 <details>
   <summary>More on mobile (journal, a conversation, placing, editing)</summary>
   <br />
-  <img src="./docs/screenshots/mobile-journal.png" alt="The journal as a sheet on mobile" width="24%" />
+  <img src="./docs/screenshots/mobile-journal.png" alt="The journal as a short card under the island on mobile" width="24%" />
   <img src="./docs/screenshots/mobile-conversation.png" alt="A conversation on mobile" width="24%" />
   <img src="./docs/screenshots/mobile-placing.png" alt="Placing an object on mobile, with the whole island in view" width="24%" />
   <img src="./docs/screenshots/mobile-editor.png" alt="Editing a new character on mobile" width="24%" />

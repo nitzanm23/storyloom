@@ -4,7 +4,8 @@
  * The story's title and goal, the satchel of collected items, and Places & people: every object the
  * player can visit, with a hint about what it needs. Choosing a place walks the player there, so the
  * whole story can be played without clicking on the 3D view at all. It sits beside the island on wide
- * screens and opens from a button on phones, so the island stays in view.
+ * screens; on phones and upright tablets it becomes a short card under the island, with the places
+ * in one row, so the island stays in view.
  */
 
 import {
@@ -53,6 +54,15 @@ export function Journal() {
         <button
           type="button"
           className="icon-button"
+          aria-label="Restart the adventure"
+          title="Restart the adventure"
+          onClick={() => dispatch({ type: "dialog", dialog: "restart" })}
+        >
+          <RotateCcw size={16} aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          className="icon-button"
           aria-label="Close the journal"
           aria-expanded="true"
           onClick={close}
@@ -72,7 +82,7 @@ export function Journal() {
             ))}
           </ul>
         ) : (
-          <p>Empty for now. Curiosity helps.</p>
+          <p>Empty for now.</p>
         )}
       </div>
 
@@ -86,11 +96,7 @@ export function Journal() {
                 <button
                   type="button"
                   disabled={busy || collected}
-                  onClick={() => {
-                    // On a phone the journal steps aside so the walk can be seen
-                    if (matchMedia("(max-width: 760px)").matches) close();
-                    world.current?.visit(e.id);
-                  }}
+                  onClick={() => world.current?.visit(e.id)}
                 >
                   <span>
                     {e.name}
@@ -107,15 +113,6 @@ export function Journal() {
           })}
         </ul>
       </div>
-
-      <button
-        type="button"
-        className="text-button journal-restart"
-        onClick={() => dispatch({ type: "dialog", dialog: "restart" })}
-      >
-        <RotateCcw size={14} aria-hidden="true" />
-        Restart the adventure
-      </button>
     </aside>
   );
 }

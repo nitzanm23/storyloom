@@ -11,9 +11,11 @@
   left: var(--edge);
   z-index: 5;
   display: grid;
+  /* Rows like the places list scroll inside the card instead of widening it */
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: 14px;
-  width: 300px;
+  width: var(--journal-w);
   max-height: calc(100svh - var(--header-h) - var(--footer-h) - 20px);
   padding: 18px 20px 14px;
   overflow-y: auto;
@@ -23,8 +25,12 @@
 .journal-heading {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 2px;
   margin: -6px -10px -10px 0;
+}
+
+.journal-heading .overline {
+  flex: 1;
 }
 
 .journal h2 {
@@ -48,11 +54,6 @@
   margin-left: 2px;
   background: var(--accent);
   color: var(--on-accent);
-}
-
-.journal-restart {
-  justify-self: start;
-  margin-left: -6px;
 }
 
 .satchel,
@@ -323,4 +324,27 @@
   justify-content: center;
   gap: 10px;
   margin-top: 6px;
+}
+
+/* ========== BESIDE THE JOURNAL ========== */
+/* Where the journal stands beside the island, story moments and messages center in the space
+   to its right, so nothing covers it */
+@media (min-width: 981px), (min-width: 761px) and (orientation: landscape) {
+  [data-journal="open"] .moment,
+  [data-journal="open"] .ending,
+  [data-journal="open"] .toast-region {
+    left: calc((100% + var(--journal-w) + var(--edge)) / 2);
+  }
+
+  [data-journal="open"] .moment {
+    width: min(580px, calc(100% - var(--journal-w) - 3 * var(--edge) - 16px));
+  }
+
+  [data-journal="open"] .ending {
+    width: min(520px, calc(100% - var(--journal-w) - 3 * var(--edge) - 16px));
+  }
+
+  [data-journal="open"] .toast-region {
+    width: min(560px, calc(100% - var(--journal-w) - 3 * var(--edge) - 16px));
+  }
 }
