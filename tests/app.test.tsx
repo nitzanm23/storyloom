@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 /**
- * Storyloom: app tests.
+ * StoryLoom: app tests.
  *
  * The real app in a simulated browser (happy-dom), with a stand-in for the 3D world: the welcome
  * screen, playing the demo to an ending with the keyboard, the sigil puzzle, placing and editing
@@ -205,6 +205,25 @@ test("a new object is chosen, placed with a click, and opens ready to edit", asy
   await user.click(screen.getByRole("button", { name: "Done" }));
   assert.equal(screen.queryByLabelText("Ending text"), null);
   assert.ok(screen.getByRole("button", { name: "Edit" }));
+});
+
+test("a conversation grows by choosing a new part for a choice", async () => {
+  const user = await visit("#/create");
+  await openPanel(user, /^Add/);
+  await user.click(screen.getByRole("button", { name: /^Character/ }));
+  await user.click(screen.getByRole("button", { name: "Click the island" }));
+  await user.click(screen.getByRole("button", { name: "Add a choice" }));
+  await user.selectOptions(screen.getByLabelText("Then"), "Go to a new part");
+  // The new part opens, already linked from the choice
+  const part = screen.getByRole("button", { name: /^Part 2/ });
+  assert.equal(part.getAttribute("aria-expanded"), "true");
+  assert.equal(within(part).queryByText("Not linked"), null);
+  assert.equal(
+    screen
+      .getByRole("button", { name: /^Opening/ })
+      .getAttribute("aria-expanded"),
+    "false",
+  );
 });
 
 test("choosing an object on the island offers quick actions, and delete can be undone", async () => {

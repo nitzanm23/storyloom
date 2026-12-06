@@ -1,5 +1,5 @@
 /**
- * Storyloom: create screen.
+ * StoryLoom: create screen.
  *
  * The toolbar at the bottom, the add tray, an object's quick actions, the panel for editing an
  * object, the objects, or the story, and the banner that guides placing.
@@ -514,20 +514,13 @@
 /* ========== CONVERSATION ========== */
 .dialogue-editor {
   margin: 0 0 16px;
-  padding: 16px 14px 6px;
+  padding: 16px 14px 8px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--soft);
 }
 
-.dialogue-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 10px;
-}
-
-.dialogue-heading h4 {
+.dialogue-editor h4 {
   margin: 0;
   font-family: var(--font-display);
   font-size: 21px;
@@ -535,9 +528,84 @@
 }
 
 .branch-summary {
-  margin: 8px 0 12px;
+  margin: 6px 0 12px;
   color: var(--muted);
   font-size: 14px;
+  line-height: 1.5;
+}
+
+.parts {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 6px;
+  padding: 0;
+  list-style: none;
+}
+
+.part {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--glass-strong);
+}
+
+.part.open {
+  border-color: var(--accent);
+}
+
+.part-toggle {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 8px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.part-toggle svg {
+  grid-row: 1 / 3;
+  grid-column: 2;
+  align-self: center;
+  color: var(--muted);
+  transition: transform 0.2s;
+}
+
+.part.open .part-toggle svg {
+  transform: rotate(180deg);
+}
+
+.part-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.part-warning {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--danger);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.part-preview {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.part-body {
+  padding: 4px 12px 12px;
+  border-top: 1px solid var(--line);
+}
+
+.part-body > .field:first-child {
+  margin-top: 12px;
 }
 
 .choice-editor {
@@ -546,7 +614,7 @@
   padding: 14px 14px 4px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--glass-strong);
+  background: var(--soft);
 }
 
 .choice-editor legend {
@@ -572,8 +640,12 @@
   font-weight: 500;
 }
 
-.dialogue-editor > .glass-button {
-  margin-bottom: 10px;
+.part-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
 
 /* ========== STORY ========== */

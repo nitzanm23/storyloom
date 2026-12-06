@@ -2,9 +2,9 @@
 
 <div align="center">
 
-  <img src="./public/brand/logo.svg" alt="Storyloom logo" width="420" />
+  <img src="./public/brand/logo.svg" alt="StoryLoom logo" width="420" />
 
-  <h1>✨ Storyloom</h1>
+  <h1>✨ StoryLoom</h1>
 
   <h3>A 3D story workshop: build a little island world, write branching conversations, puzzles, and endings, then play them, built with React, TypeScript, and Three.js.</h3>
 
@@ -29,14 +29,14 @@
 </div>
 
 <p align="center">
-  <img src="./docs/demo.gif" alt="Storyloom demo on desktop: the welcome screen, a conversation with the lanternkeeper, collecting the glimmer, solving the sigil puzzle, reaching an ending, and placing a new character in the workshop" width="100%" />
+  <img src="./docs/demo.gif" alt="StoryLoom demo on desktop: the welcome screen, a conversation with the lanternkeeper, collecting the glimmer, solving the sigil puzzle, reaching an ending, and placing a new character in the workshop" width="100%" />
 </p>
 
 ---
 
 ## 🎯 Overview
 
-**Storyloom** is a small game and the tool to make it. You walk around a low-poly floating island in 3D, talk to its characters, collect what you find, and solve a sigil puzzle to reach one of the story's endings. Then you switch to **Create** and make your own: place characters, notes, collectibles, puzzles, and gates on the island, write their branching conversations, and decide what each one needs and unlocks.
+**StoryLoom** is a small game and the tool to make it. You walk around a low-poly floating island in 3D, talk to its characters, collect what you find, and solve a sigil puzzle to reach one of the story's endings. Then you switch to **Create** and make your own: place characters, notes, collectibles, puzzles, and gates on the island, write their branching conversations, and decide what each one needs and unlocks.
 
 It opens with a complete demo story, _The Lanternkeeper's Promise_, which has two routes and two endings. Everything you build is checked for broken links before you can play it, saved in your browser, and can be exported as a file and imported again.
 
@@ -59,7 +59,7 @@ The island stays in front of you the whole time. A toolbar at the bottom opens o
 
 1. Switch to **Create** and press **Add**. A short tray shows everything you can place and suggests what to add next.
 2. Choose an object, then click (or tap) the island where it should stand. The tray steps aside while you choose the spot.
-3. A story piece opens ready to write: its name, **what it does** (talks, is collected, is a puzzle, is an ending, or is scenery), and its words. Characters get a conversation of up to 12 parts, each with up to four answers.
+3. A story piece opens ready to write: its name, **what it does** (talks, is collected, is a puzzle, is an ending, or is scenery), and its words. Characters get a conversation of up to 12 parts, each with up to four answers; choosing **Go to a new part** for an answer adds the next part and links it in one step.
 4. Connect the threads under **Conditions and rewards**: a gate can wait for an item, and a puzzle can remember a moment (such as `lantern_lit`) that the gate waits for.
 5. Click any object on the island for its quick actions: **Edit**, move, copy, or delete. **Objects** lists everything on the island.
 6. **Story** shows whether the story is ready to play and what to fix, holds its title and goal, and exports, imports, and starts stories. **Undo** and **Redo** cover every edit.
@@ -125,21 +125,21 @@ flowchart LR
 
 ## 🧪 Testing
 
-The project has **55 tests** written with [Vitest](https://vitest.dev/). Most suites run in Node against the pure story and island code; the app tests render the real React app in a simulated browser ([happy-dom](https://github.com/capricorn86/happy-dom)) with [Testing Library](https://testing-library.com/), with a stand-in for the 3D world, and use it like a player:
+The project has **56 tests** written with [Vitest](https://vitest.dev/). Most suites run in Node against the pure story and island code; the app tests render the real React app in a simulated browser ([happy-dom](https://github.com/capricorn86/happy-dom)) with [Testing Library](https://testing-library.com/), with a stand-in for the 3D world, and use it like a player:
 
 ```bash
 npm test
 ```
 
-| File                      | What it checks                                                                                                                                                               |
-| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `tests/app.test.tsx`      | The app in a simulated browser: the welcome screen, both routes played with the keyboard, the puzzle, placing, quick actions, and editing, Escape, undo, a new story, saving |
-| `tests/story.test.ts`     | The demo story, proximity and conditions, both routes to both endings, locked answers, collectibles, the story check                                                         |
-| `tests/edit.test.ts`      | Adding, copying, and deleting objects without broken links, editing conversations, field cleanup, undo history                                                               |
-| `tests/storage.test.ts`   | Saving and loading, an unreadable or full store, story files, the example files, rejected and cleaned imports                                                                |
-| `tests/island.test.ts`    | Walking to every demo object, water and sky out of reach, the bridge, and finite geometry for every model                                                                    |
-| `tests/workspace.test.ts` | The workspace reducer: selection, one panel at a time, placing and moving, a new playthrough, the journal, time of day                                                       |
-| `tests/copy.test.ts`      | App text and this README use plain hyphens, never en or em dashes                                                                                                            |
+| File                      | What it checks                                                                                                                                                                                   |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `tests/app.test.tsx`      | The app in a simulated browser: the welcome screen, both routes played with the keyboard, the puzzle, placing, quick actions, editing, growing a conversation, Escape, undo, a new story, saving |
+| `tests/story.test.ts`     | The demo story, proximity and conditions, both routes to both endings, locked answers, collectibles, the story check                                                                             |
+| `tests/edit.test.ts`      | Adding, copying, and deleting objects without broken links, editing conversations, field cleanup, undo history                                                                                   |
+| `tests/storage.test.ts`   | Saving and loading, an unreadable or full store, story files, the example files, rejected and cleaned imports                                                                                    |
+| `tests/island.test.ts`    | Walking to every demo object, water and sky out of reach, the bridge, and finite geometry for every model                                                                                        |
+| `tests/workspace.test.ts` | The workspace reducer: selection, one panel at a time, placing and moving, a new playthrough, the journal, time of day                                                                           |
+| `tests/copy.test.ts`      | App text and this README use plain hyphens, never en or em dashes                                                                                                                                |
 
 `npm run check` runs the type check, ESLint, Prettier, and the tests together. The built app was also played through in Chrome at 390 px and 1440 px, by day and by night, and checked with `html-validate` and Lighthouse (desktop: 100 in all four categories; mobile: 93 in Performance and 100 in the rest).
 
@@ -220,7 +220,7 @@ Every push and pull request runs [`ci.yml`](.github/workflows/ci.yml): `npm run 
 
 <table>
   <tr>
-    <td width="64%" valign="top"><img src="./docs/screenshots/desktop.png" alt="Storyloom on desktop: a conversation with Finn, the lanternkeeper, over the 3D island, with the journal" width="100%" /></td>
+    <td width="64%" valign="top"><img src="./docs/screenshots/desktop.png" alt="StoryLoom on desktop: a conversation with Finn, the lanternkeeper, over the 3D island, with the journal" width="100%" /></td>
     <td width="18%" valign="top"><img src="./docs/screenshots/mobile.png" alt="The welcome screen on mobile, with the island above it" width="100%" /></td>
     <td width="18%" valign="top"><img src="./docs/screenshots/mobile-create.png" alt="Creating on mobile: the island with the add tray and toolbar at the bottom" width="100%" /></td>
   </tr>
