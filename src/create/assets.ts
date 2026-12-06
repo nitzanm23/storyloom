@@ -20,7 +20,7 @@ import {
 } from "lucide-react";
 import type { Behavior, EntityKind } from "../story/model";
 
-interface ShelfItem {
+export interface ShelfItem {
   kind: EntityKind;
   name: string;
   /** What it adds to the story, in a few words. */

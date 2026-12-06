@@ -1,9 +1,9 @@
 /**
  * Storyloom: smaller screens.
  *
- * Narrower desktops pull the panels closer. On phones the adventure card sits under the header,
- * and the workshop, conversations, and puzzles become bottom sheets. While an object is being
- * placed, the workshop shrinks to its heading so the whole island can be tapped.
+ * Narrower desktops pull everything closer. On phones the island keeps the middle of the screen:
+ * the header and footer shrink, the toolbar and add tray sit at the bottom, and the journal, the
+ * editing panels, and story moments rise from the bottom as sheets, one at a time.
  */
 
 /* ========== NARROW DESKTOP ========== */
@@ -12,21 +12,16 @@
     --edge: 24px;
   }
 
-  .side-card {
-    width: 260px;
+  .panel {
+    width: 380px;
   }
 
-  .workshop {
-    width: 360px;
+  [data-panel="side"] .dock {
+    left: calc((100% - 404px) / 2);
   }
 
-  [data-mode="create"] .world-controls {
-    right: 408px;
-  }
-
-  .placing-banner {
-    left: calc((100% - 384px) / 2);
-    max-width: calc(100% - 420px);
+  .journal {
+    width: 280px;
   }
 }
 
@@ -36,45 +31,23 @@
     display: none;
   }
 
-  /* The workshop becomes a bottom sheet from here down */
-  .workshop {
-    top: auto;
-    right: var(--edge);
-    bottom: 56px;
-    left: var(--edge);
-    width: auto;
-    max-width: 640px;
-    height: 56svh;
-    margin: 0 auto;
+  /* The footer keeps the credit */
+  .bottom-bar {
+    justify-content: center;
   }
 
-  .workshop[data-open="false"],
-  [data-placing="true"] .workshop {
-    height: auto;
-  }
-
-  [data-placing="true"] .workshop-body {
+  .story-location {
     display: none;
   }
 
-  [data-mode="create"] .world-controls {
-    right: var(--edge);
-    bottom: auto;
-    top: 76px;
-    display: flex;
+  /* No room beside the panel: the toolbar waits under it */
+  [data-panel="side"] .dock {
+    display: none;
   }
 
-  .placing-banner {
-    left: 50%;
-    max-width: calc(100% - 2 * var(--edge));
-  }
-
-  [data-mode="create"] .toast-region {
-    bottom: calc(56svh + 66px);
-  }
-
-  [data-mode="create"][data-placing="true"] .toast-region {
-    bottom: 130px;
+  .tray-row {
+    grid-template-columns: repeat(5, minmax(96px, 1fr));
+    overflow-x: auto;
   }
 }
 
@@ -82,17 +55,15 @@
 @media (max-width: 760px) {
   :root {
     --edge: 12px;
+    --header-h: 62px;
+    --footer-h: 30px;
   }
 
   body {
     font-size: 15px;
   }
 
-  .studio {
-    min-height: 560px;
-  }
-
-  /* Header: the mark, the mode switch, and help */
+  /* Header: the mark, the mode switch, and round buttons */
   .studio-header {
     top: 10px;
     grid-template-columns: auto 1fr auto;
@@ -116,101 +87,104 @@
 
   .mode-switch {
     justify-self: center;
+    padding: 3px;
   }
 
   .mode-switch a {
-    min-height: 38px;
-    padding: 0 16px;
+    gap: 6px;
+    min-height: 34px;
+    padding: 0 12px;
+    font-size: 14px;
   }
 
-  .help-button {
-    width: 40px;
-    height: 40px;
+  .header-actions {
+    gap: 6px;
+  }
+
+  .header-actions .round-button {
+    width: 38px;
+    height: 38px;
+  }
+
+  /* Footer: the credit only, on one line */
+  .bottom-bar {
+    justify-content: center;
+    font-size: 12px;
+  }
+
+  .credit p:first-child {
+    display: none;
+  }
+
+  /* Name tags crowd a small screen; the journal lists the same places as larger buttons */
+  .world-label {
+    display: none;
   }
 
   /* Welcome: low on the screen, so the island shows above it */
   .welcome {
     top: auto;
     right: var(--edge);
-    bottom: 44px;
+    bottom: calc(var(--footer-h) + 10px);
     left: var(--edge);
     width: auto;
     gap: 12px;
-    padding: 22px;
+    padding: 20px;
+    border-radius: 24px;
     transform: none;
     animation-name: rise;
   }
 
   .welcome h1 {
-    font-size: 34px;
+    font-size: 32px;
   }
 
-  .welcome-intro {
-    font-size: 15px;
+  .welcome-intro,
+  .welcome-footnote {
+    display: none;
   }
 
   .welcome-actions > * {
     flex: 1 1 100%;
   }
 
-  /* Adventure card under the header, the places list folded */
-  .side-card {
-    top: 60px;
-    right: var(--edge);
-    width: auto;
-    max-height: 44svh;
-    gap: 8px;
-    padding: 14px 16px;
-  }
-
-  .side-card h2 {
-    font-size: 21px;
-  }
-
-  .quest-card > p:not(.overline) {
-    font-size: 14px;
-    line-height: 1.45;
-  }
-
-  .satchel,
-  .places {
-    padding-top: 8px;
-  }
-
-  /* A conversation, puzzle, or ending has the screen to itself */
-  [data-moment="true"] .quest-card {
-    display: none;
-  }
-
-  /* Name tags crowd a small screen; Places & people lists the same places as larger buttons */
-  .world-label {
-    display: none;
-  }
-
-  /* World controls: a small row above the bottom bar */
-  .world-controls,
-  [data-mode="create"] .world-controls {
+  /* Bottom sheets: the journal, the editing panels, and story moments */
+  .journal,
+  .panel {
     top: auto;
-    right: var(--edge);
-    bottom: 36px;
-    display: flex;
-    gap: 8px;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: auto;
+    border-right: 0;
+    border-bottom: 0;
+    border-left: 0;
+    border-radius: 24px 24px 0 0;
+    animation-name: rise;
   }
 
-  [data-mode="create"] .world-controls {
+  .journal {
+    max-height: 70svh;
+    padding: 16px 18px calc(var(--footer-h) + 12px);
+  }
+
+  .panel {
+    top: var(--header-h);
+  }
+
+  .journal-toggle {
+    top: var(--header-h);
+  }
+
+  [data-moment="true"] .journal,
+  [data-moment="true"] .journal-toggle {
     display: none;
   }
 
-  .world-controls .round-button {
-    width: 40px;
-    height: 40px;
-  }
-
-  /* Bottom sheets */
   .moment {
-    bottom: 34px;
+    bottom: calc(var(--footer-h) + 8px);
     width: calc(100% - 2 * var(--edge));
-    max-height: 62svh;
+    max-height: 64svh;
     padding: 18px;
   }
 
@@ -234,81 +208,115 @@
     font-size: 28px;
   }
 
-  .workshop {
-    bottom: 34px;
-    height: 60svh;
+  .panel-heading {
+    padding: 12px 12px 12px 18px;
   }
 
-  .workshop-heading {
-    padding: 8px 6px 8px 16px;
+  .panel-title h2 {
+    font-size: 21px;
   }
 
-  .workshop-heading h2 {
+  .panel-body {
+    padding: 16px 16px calc(var(--footer-h) + 20px);
+  }
+
+  /* Toolbar: full width, labels under the icons */
+  .dock {
+    right: var(--edge);
+    bottom: calc(var(--footer-h) + 8px);
+    left: var(--edge);
+    justify-content: space-between;
+    transform: none;
+  }
+
+  .dock button {
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    min-height: 52px;
+    padding: 0 4px;
+    font-size: 12px;
+  }
+
+  .dock small {
+    font-size: 11px;
+  }
+
+  .dock .dock-icon {
+    flex: 0 0 44px;
+    width: 44px;
+  }
+
+  .dock-divider {
+    display: none;
+  }
+
+  .tray,
+  .selection {
+    right: var(--edge);
+    bottom: calc(var(--footer-h) + 76px);
+    left: var(--edge);
+    width: auto;
+    transform: none;
+    animation-name: rise;
+  }
+
+  .tray {
+    padding: 12px 12px 14px;
+  }
+
+  .tray-heading h2 {
     font-size: 19px;
   }
 
-  .workshop-panel {
-    padding: 14px 14px 20px;
+  .tray-row {
+    display: flex;
+    margin: 0 -12px;
+    padding: 0 12px 4px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
   }
 
-  .shelf {
-    gap: 6px;
+  .tray-row button {
+    flex: 0 0 92px;
+    scroll-snap-align: start;
   }
 
-  .shelf button {
-    gap: 8px;
-    padding: 8px;
+  .tray-row small {
+    display: none;
   }
 
-  .shelf-icon {
-    width: 34px;
-    height: 34px;
+  .selection {
+    flex-wrap: wrap;
+    gap: 8px 10px;
+  }
+
+  .selection-name {
+    flex: 1;
+  }
+
+  .selection-actions {
+    flex: 1 1 100%;
+    justify-content: space-between;
+  }
+
+  .selection-actions .solid-button {
+    flex: 1;
   }
 
   .placing-banner {
-    top: 60px;
     width: calc(100% - 2 * var(--edge));
     border-radius: var(--radius);
     font-size: 14px;
   }
 
   .toast-region {
-    bottom: 84px;
-  }
-
-  [data-mode="create"] .toast-region {
-    bottom: calc(60svh + 44px);
+    bottom: calc(var(--footer-h) + 84px);
   }
 
   .toast {
     font-size: 14px;
-  }
-
-  /* Bottom bar: the credit only */
-  .bottom-bar {
-    bottom: 6px;
-    justify-content: center;
-  }
-
-  [data-mode="play"] .bottom-bar {
-    justify-content: flex-start;
-  }
-
-  .story-location {
-    display: none;
-  }
-
-  .credit {
-    font-size: 12px;
-    text-align: center;
-  }
-
-  [data-mode="play"] .credit {
-    text-align: left;
-  }
-
-  .credit p:first-child {
-    display: none;
   }
 
   .modal-body {
@@ -317,5 +325,11 @@
 
   .modal h2 {
     font-size: 26px;
+  }
+}
+
+@media (max-width: 760px) {
+  [data-mode="create"] .toast-region {
+    bottom: calc(var(--footer-h) + 176px);
   }
 }

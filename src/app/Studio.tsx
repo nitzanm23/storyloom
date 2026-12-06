@@ -1,8 +1,8 @@
 /**
  * Storyloom: studio layout.
  *
- * The frame every screen shares: the 3D world behind everything, the header, the world controls,
- * the bottom bar, messages, and dialogs. The current route fills the middle.
+ * The frame every screen shares: the 3D world behind everything, the header, the footer, messages,
+ * and dialogs. The current route fills the middle.
  *
  * The welcome screen shows a picture of the island; the live 3D world and Three.js load only when
  * the visitor heads to Play or Create, so the first page is light and fast. Once loaded, the world
@@ -16,7 +16,6 @@ import { Header } from "../components/Header";
 import { OfflineStatus } from "../components/OfflineStatus";
 import { StudioDialogs } from "../components/StudioDialogs";
 import { Toast } from "../components/Toast";
-import { WorldControls } from "../components/WorldControls";
 import { WorldError } from "../components/WorldError";
 import type { WorldEvents, WorldState } from "../world/engine";
 import { useStudio } from "./StudioProvider";
@@ -74,6 +73,11 @@ export function Studio() {
       data-mode={mode}
       data-time={night > 0.5 ? "night" : "day"}
       data-placing={!!workspace.placing}
+      data-panel={
+        mode === "create" && workspace.panel && workspace.panel !== "add"
+          ? "side"
+          : undefined
+      }
       data-moment={mode === "play" && (!!session.active || !!session.ending)}
     >
       <a className="skip-link" href="#main">
@@ -111,7 +115,6 @@ export function Studio() {
       <main id="main" className="stage" tabIndex={-1}>
         <Outlet />
       </main>
-      {mode !== "welcome" && <WorldControls night={night} />}
       {loading && (
         <p className="world-loading" role="status">
           Growing your island…

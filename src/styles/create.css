@@ -1,128 +1,299 @@
 /**
  * Storyloom: create screen.
  *
- * The workshop panel with its tabs, the object shelf, object details and the conversation editor,
- * the story check and file actions, and the banner that guides placing.
+ * The toolbar at the bottom, the add tray, an object's quick actions, the panel for editing an
+ * object, the objects, or the story, and the banner that guides placing.
  */
 
-/* ========== WORKSHOP ========== */
-.workshop {
+/* ========== TOOLBAR ========== */
+.dock {
   position: absolute;
-  top: 96px;
-  right: 24px;
-  bottom: 84px;
-  z-index: 5;
-  display: flex;
-  flex-direction: column;
-  width: 400px;
-  overflow: hidden;
-  background: var(--glass-strong);
-}
-
-.workshop[data-open="false"] {
-  bottom: auto;
-}
-
-.workshop-heading {
+  bottom: calc(var(--footer-h) + 16px);
+  left: 50%;
+  z-index: 6;
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 12px 10px 12px 20px;
-}
-
-.workshop-heading h2 {
-  font-size: 22px;
-}
-
-.status-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 30px;
-  padding: 0 11px;
+  gap: 4px;
+  padding: 6px;
   border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--soft);
-  color: var(--accent);
-  font-size: 13px;
-  font-weight: 600;
+  border-radius: 22px;
+  background: var(--glass-strong);
+  box-shadow: var(--shadow);
+  transform: translateX(-50%);
+}
+
+/* An open panel takes the right side, so the toolbar centers on the island */
+[data-panel="side"] .dock {
+  left: calc((100% - 444px) / 2);
+}
+
+.dock button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 16px;
+  background: none;
+  font-weight: 500;
   white-space: nowrap;
 }
 
-.status-chip.has-errors {
-  border-color: var(--danger);
+.dock button:hover:not(:disabled) {
+  background: var(--soft);
+}
+
+.dock button[aria-pressed="true"] {
+  background: var(--soft);
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+
+.dock .dock-add {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.dock .dock-add:hover:not(:disabled),
+.dock .dock-add[aria-pressed="true"] {
+  background: var(--accent-strong);
+  box-shadow: none;
+}
+
+.dock small {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.dock .dock-alert {
   color: var(--danger);
+  font-weight: 700;
 }
 
-.workshop-history {
+.dock .dock-icon {
+  justify-content: center;
+  width: 48px;
+  padding: 0;
+}
+
+.dock-divider {
+  width: 1px;
+  height: 28px;
+  margin: 0 4px;
+  background: var(--line);
+}
+
+/* ========== ADD TRAY ========== */
+.tray {
+  position: absolute;
+  bottom: calc(var(--footer-h) + 88px);
+  left: 50%;
+  z-index: 6;
+  width: min(720px, calc(100% - 2 * var(--edge)));
+  padding: 14px 18px 16px;
+  background: var(--glass-strong);
+  transform: translateX(-50%);
+  animation: rise-tray 0.25s ease-out;
+}
+
+@keyframes rise-tray {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 10px);
+  }
+}
+
+.tray-heading {
   display: flex;
-  margin-left: auto;
+  align-items: center;
+  justify-content: space-between;
 }
 
-.workshop-body {
+.tray-heading h2 {
+  font-size: 22px;
+}
+
+.tray-hint {
   display: flex;
-  flex: 1;
-  flex-direction: column;
-  min-height: 0;
-  border-top: 1px solid var(--line);
+  align-items: center;
+  gap: 8px;
+  margin: 2px 0 12px;
+  color: var(--muted);
+  font-size: 14px;
 }
 
-.workshop-body[hidden] {
-  display: none;
+.tray-hint svg {
+  color: var(--gold);
 }
 
-.workshop-tabs {
+.tray-group + .tray-group {
+  margin-top: 12px;
+}
+
+.tray-label {
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.tray-row {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 4px;
-  padding: 8px;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.tray-row button {
+  display: grid;
+  gap: 2px;
+  justify-items: center;
+  padding: 10px 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--soft);
+  text-align: center;
+}
+
+.tray-row button:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--field);
+}
+
+.tray-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 4px;
+  border-radius: 13px;
+  background: var(--field);
+  color: var(--accent);
+}
+
+.tray-name {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.tray-row small {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+/* ========== QUICK ACTIONS ========== */
+.selection {
+  position: absolute;
+  bottom: calc(var(--footer-h) + 88px);
+  left: 50%;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: max-content;
+  max-width: calc(100% - 2 * var(--edge));
+  padding: 8px 8px 8px 12px;
+  background: var(--glass-strong);
+  transform: translateX(-50%);
+  animation: rise-tray 0.2s ease-out;
+}
+
+.selection-name {
+  display: grid;
+  min-width: 0;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.selection-name small {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.selection-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.selection-actions .solid-button {
+  min-height: 40px;
+  margin-right: 4px;
+  padding: 0 16px;
+}
+
+.selection-actions .icon-button {
+  width: 40px;
+  height: 40px;
+}
+
+/* ========== PANEL ========== */
+.panel {
+  position: absolute;
+  top: var(--header-h);
+  right: 24px;
+  bottom: calc(var(--footer-h) + 16px);
+  z-index: 7;
+  display: flex;
+  flex-direction: column;
+  width: 420px;
+  overflow: hidden;
+  background: var(--glass-strong);
+  animation: slide-in 0.25s ease-out;
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+}
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 14px 14px 20px;
   border-bottom: 1px solid var(--line);
 }
 
-.workshop-tabs button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 42px;
-  border: 0;
-  border-radius: var(--radius-sm);
-  background: none;
-  color: var(--muted);
-  font-weight: 500;
+.panel-heading .icon-button {
+  margin-left: -10px;
 }
 
-.workshop-tabs button:hover {
-  color: var(--ink);
-}
-
-.workshop-tabs button[aria-selected="true"] {
-  background: var(--soft);
-  color: var(--ink);
-  box-shadow: inset 0 -2px 0 var(--accent);
-}
-
-.tab-count {
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.workshop-panel {
+.panel-title {
   flex: 1;
-  padding: 18px 20px 24px;
-  overflow-y: auto;
+  min-width: 0;
+}
+
+.panel-title h2 {
+  overflow: hidden;
+  font-size: 24px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.panel-title h2:focus {
   outline: none;
 }
 
-.panel-intro {
-  margin-bottom: 14px;
-  color: var(--muted);
-  font-size: 15px;
-  line-height: 1.5;
+.done-button {
+  min-height: 40px;
+  padding: 0 16px;
+}
+
+.panel-body {
+  flex: 1;
+  padding: 18px 20px 24px;
+  overflow-y: auto;
 }
 
 .section-title {
-  margin: 22px 0 10px;
+  margin: 24px 0 10px;
   color: var(--muted);
   font-family: var(--font-body);
   font-size: 12px;
@@ -145,95 +316,6 @@
 .panel-empty strong {
   color: var(--ink);
   font-size: 17px;
-}
-
-/* ========== ADD ========== */
-.steps {
-  display: grid;
-  gap: 8px;
-  margin: 0 0 16px;
-  padding: 14px 16px;
-  border-radius: var(--radius);
-  background: var(--soft);
-  color: var(--muted);
-  font-size: 15px;
-  list-style: none;
-}
-
-.steps li {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.steps li.done {
-  color: var(--ink);
-}
-
-.steps li.done svg {
-  color: var(--accent);
-}
-
-.step-number {
-  display: grid;
-  place-items: center;
-  width: 16px;
-  height: 16px;
-  border: 1.5px solid currentColor;
-  border-radius: 50%;
-  font-size: 10px;
-  font-weight: 700;
-}
-
-.shelf {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
-
-.shelf button {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 58px;
-  padding: 8px 10px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--soft);
-  text-align: left;
-}
-
-.shelf button:hover:not(:disabled) {
-  border-color: var(--accent);
-}
-
-.shelf button[aria-pressed="true"] {
-  border-color: var(--accent);
-  background: var(--field);
-  box-shadow: 0 0 0 2px var(--accent);
-}
-
-.shelf-icon {
-  display: grid;
-  flex-shrink: 0;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  background: var(--field);
-  color: var(--accent);
-}
-
-.shelf-text {
-  display: grid;
-  font-weight: 600;
-  line-height: 1.25;
-}
-
-.shelf-text small {
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 400;
 }
 
 /* ========== OBJECTS ========== */
@@ -292,26 +374,7 @@
   color: var(--gold);
 }
 
-/* ========== OBJECT DETAILS ========== */
-.back-link {
-  margin: -8px 0 4px -6px;
-}
-
-.object-title {
-  display: grid;
-  gap: 2px;
-  margin-bottom: 16px;
-  font-size: 26px;
-}
-
-.object-title small {
-  color: var(--muted);
-  font-family: var(--font-body);
-  font-size: 12px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
+/* ========== OBJECT EDITOR ========== */
 .behavior-picker {
   display: flex;
   flex-wrap: wrap;
@@ -600,13 +663,14 @@
 /* ========== PLACING ========== */
 .placing-banner {
   position: absolute;
-  top: 96px;
-  left: calc((100% - 424px) / 2);
+  top: var(--header-h);
+  left: 50%;
   z-index: 7;
   display: flex;
   align-items: center;
   gap: 10px;
-  max-width: calc(100% - 470px);
+  width: max-content;
+  max-width: calc(100% - 2 * var(--edge));
   padding: 8px 8px 8px 16px;
   border: 1px solid var(--accent);
   border-radius: 999px;
@@ -618,6 +682,7 @@
 }
 
 .placing-banner > svg {
+  flex-shrink: 0;
   color: var(--accent);
 }
 
@@ -626,4 +691,9 @@
     opacity: 0;
     transform: translate(-50%, -6px);
   }
+}
+
+/* Messages while creating clear the toolbar and an object's quick actions */
+[data-mode="create"] .toast-region {
+  bottom: calc(var(--footer-h) + 164px);
 }

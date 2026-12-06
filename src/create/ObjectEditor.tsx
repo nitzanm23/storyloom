@@ -1,12 +1,12 @@
 /**
- * Storyloom: object details.
+ * Storyloom: object editor.
  *
  * Editing one object, simplest first: its name, what it does, and its words (a conversation, a
- * note, a puzzle, or an ending). Conditions and rewards, and its place and size, are folded away
- * until needed.
+ * note, a puzzle, or an ending). Conditions and rewards, and its size and turn, are folded away
+ * until needed. Moving, copying, and deleting are on the island, in the object's quick actions.
  */
 
-import { ArrowLeft, Copy, Move, Trash } from "lucide-react";
+import { Copy, Trash } from "lucide-react";
 import { useStudio } from "../app/StudioProvider";
 import {
   cleanCode,
@@ -27,6 +27,7 @@ import {
 import { BEHAVIORS, kindName } from "./assets";
 import { DialogueEditor } from "./DialogueEditor";
 import { FlagField, ItemSelect, TextField } from "./fields";
+import { Panel } from "./Panel";
 
 const REWARD_LABEL: Record<Behavior, string> = {
   scenery: "",
@@ -36,25 +37,13 @@ const REWARD_LABEL: Record<Behavior, string> = {
   ending: "When reached, remember",
 };
 
-export function ObjectInspector() {
+export function ObjectEditor() {
   const { story, edit, workspace, dispatch, notify } = useStudio();
   const e = findEntity(story, workspace.selected);
-  const back = () => {
-    dispatch({ type: "select", id: null });
-    dispatch({ type: "tab", tab: "objects" });
-  };
-
-  if (!e)
-    return (
-      <button type="button" className="text-button back-link" onClick={back}>
-        <ArrowLeft size={15} aria-hidden="true" />
-        All objects
-      </button>
-    );
+  if (!e) return null;
 
   const patch = (changes: Partial<Entity>) =>
     edit(patchEntity(story, e.id, changes));
-  const moving = workspace.moving === e.id;
   const conditions = [e.requireItem, e.requireFlag, e.setFlag].filter(
     Boolean,
   ).length;
@@ -69,21 +58,17 @@ export function ObjectInspector() {
 
   function remove() {
     edit(deleteEntity(story, e!.id));
-    back();
+    dispatch({ type: "select", id: null });
+    dispatch({ type: "panel", panel: "objects" });
     notify(`${e!.name} was removed. Undo brings it back.`);
   }
 
   return (
-    <>
-      <button type="button" className="text-button back-link" onClick={back}>
-        <ArrowLeft size={15} aria-hidden="true" />
-        All objects
-      </button>
-      <h3 className="object-title">
-        {e.name}
-        <small>{kindName(e.kind)}</small>
-      </h3>
-
+    <Panel
+      title={e.name}
+      overline={kindName(e.kind)}
+      back={{ label: "All objects", to: "objects" }}
+    >
       <TextField
         label="Name"
         required
@@ -202,24 +187,11 @@ export function ObjectInspector() {
 
       <details className="fold">
         <summary>
-          Place and size
+          Size and turn
           <small>
             {e.scale.toFixed(1)}× · {e.rotation}°
           </small>
         </summary>
-        <button
-          type="button"
-          className="glass-button wide"
-          aria-pressed={moving}
-          onClick={() =>
-            moving
-              ? dispatch({ type: "place", kind: null })
-              : dispatch({ type: "move", id: e.id, kind: e.kind })
-          }
-        >
-          <Move size={15} aria-hidden="true" />
-          {moving ? "Click a new spot on the island" : "Move it"}
-        </button>
         <div className="range-pair">
           <label className="field">
             <span>
@@ -264,6 +236,6 @@ export function ObjectInspector() {
           Delete
         </button>
       </div>
-    </>
+    </Panel>
   );
 }

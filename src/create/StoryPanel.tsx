@@ -1,5 +1,5 @@
 /**
- * Storyloom: story settings.
+ * Storyloom: story panel.
  *
  * Whether the story is ready to play (and what to fix if not), its title, introduction, goal,
  * opening light, and starting point, and the story file: new, import, export, and the demo.
@@ -21,8 +21,9 @@ import { downloadStory } from "../story/files";
 import { inspectStory } from "../story/inspect";
 import { TEXT_LIMITS, THEMES, themes, type Theme } from "../story/model";
 import { TextField } from "./fields";
+import { Panel } from "./Panel";
 
-export function StoryTab() {
+export function StoryPanel() {
   const { story, edit, workspace, dispatch, saved, importFile } = useStudio();
   const file = useRef<HTMLInputElement>(null);
   const placingSpawn = workspace.placing === "spawn";
@@ -32,7 +33,7 @@ export function StoryTab() {
   const errors = issues.filter((i) => i.severity === "error").length;
 
   return (
-    <>
+    <Panel title="Your story" overline="Story">
       {/* ---- Check ---- */}
       <section
         className={`check-summary${errors ? " has-errors" : ""}`}
@@ -68,7 +69,7 @@ export function StoryTab() {
                     <button
                       type="button"
                       onClick={() =>
-                        dispatch({ type: "select", id: issue.entity })
+                        dispatch({ type: "edit", id: issue.entity! })
                       }
                     >
                       {content}
@@ -183,6 +184,6 @@ export function StoryTab() {
           if (chosen) void importFile(chosen);
         }}
       />
-    </>
+    </Panel>
   );
 }

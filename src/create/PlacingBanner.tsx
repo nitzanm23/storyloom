@@ -26,12 +26,17 @@ export function PlacingBanner() {
   }, [placing, dispatch]);
 
   if (!placing) return null;
+  // Touch screens tap; everything else clicks
+  const tap =
+    typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches
+      ? "Tap"
+      : "Click";
   const text =
     placing === "spawn"
-      ? "Click the island where the player should start."
+      ? `${tap} the island where the player should start.`
       : moving
-        ? `Click the island where ${findEntity(story, moving)?.name ?? "it"} should move.`
-        : `Click the island to place the ${kindName(placing).toLowerCase()}.`;
+        ? `${tap} the island where ${findEntity(story, moving)?.name ?? "it"} should move.`
+        : `${tap} the island to place the ${kindName(placing).toLowerCase()}.`;
 
   return (
     <div className="placing-banner" role="status">

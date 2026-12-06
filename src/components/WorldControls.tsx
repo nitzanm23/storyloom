@@ -1,20 +1,19 @@
 /**
  * Storyloom: world controls.
  *
- * Day or night, reset the camera, and, while playing, restart the adventure. Each story opens in
- * its own light; the player's choice lasts until the story's light changes.
+ * Day or night, and back to the starting view, beside the field guide in the header. Each story
+ * opens in its own light; the player's choice lasts until the story's light changes.
  */
 
-import { Maximize, Moon, RotateCcw, Sun } from "lucide-react";
-import { useMode } from "../app/use-mode";
+import { Maximize, Moon, Sun } from "lucide-react";
 import { useStudio } from "../app/StudioProvider";
+import { nightFor } from "../app/workspace";
 
-export function WorldControls({ night }: { night: number }) {
-  const { story, world, dispatch } = useStudio();
-  const mode = useMode();
-  const dark = night > 0.5;
+export function WorldControls() {
+  const { story, world, workspace, dispatch } = useStudio();
+  const dark = nightFor(workspace, story.theme) > 0.5;
   return (
-    <div className="world-controls">
+    <>
       <button
         type="button"
         className="round-button"
@@ -33,23 +32,12 @@ export function WorldControls({ night }: { night: number }) {
       <button
         type="button"
         className="round-button"
-        aria-label="Reset the camera"
-        title="Reset the camera"
+        aria-label="Back to the starting view"
+        title="Back to the starting view"
         onClick={() => world.current?.resetCamera()}
       >
         <Maximize size={18} aria-hidden="true" />
       </button>
-      {mode === "play" && (
-        <button
-          type="button"
-          className="round-button"
-          aria-label="Restart the adventure"
-          title="Restart the adventure"
-          onClick={() => dispatch({ type: "dialog", dialog: "restart" })}
-        >
-          <RotateCcw size={18} aria-hidden="true" />
-        </button>
-      )}
-    </div>
+    </>
   );
 }

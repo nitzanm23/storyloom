@@ -1,8 +1,8 @@
 /**
  * Storyloom: workspace tests.
  *
- * The screen state reducer: selecting, placing and moving objects, tabs, a new playthrough, a
- * replaced story, and the time of day each theme opens with.
+ * The screen state reducer: selecting and editing objects, one panel at a time, placing and moving,
+ * a new playthrough, a replaced story, the journal, and the time of day each theme opens with.
  */
 
 import assert from "node:assert/strict";
@@ -16,12 +16,28 @@ import {
 
 const start = initialWorkspace();
 
-test("selecting an object opens its details in the workshop", () => {
-  const closed = reduce(start, { type: "workshop", open: false });
-  const state = reduce(closed, { type: "select", id: "finn" });
-  assert.equal(state.selected, "finn");
-  assert.equal(state.workshopOpen, true);
-  assert.equal(state.tab, "object");
+test("choosing an object shows its quick actions; editing opens its panel", () => {
+  const chosen = reduce(start, { type: "select", id: "finn" });
+  assert.equal(chosen.selected, "finn");
+  assert.equal(chosen.panel, null);
+  const editing = reduce(chosen, { type: "edit", id: "finn" });
+  assert.equal(editing.panel, "object");
+  // Choosing empty ground closes the editor, but not the objects list
+  assert.equal(reduce(editing, { type: "select", id: null }).panel, null);
+  const listing = reduce(start, { type: "panel", panel: "objects" });
+  assert.equal(reduce(listing, { type: "select", id: null }).panel, "objects");
+});
+
+test("placing closes every panel so the whole island can be used", () => {
+  const busy = reduce(start, { type: "panel", panel: "add" });
+  const placing = reduce(busy, { type: "place", kind: "gate" });
+  assert.equal(placing.panel, null);
+  assert.equal(placing.placing, "gate");
+  // Opening a panel stops placing
+  assert.equal(
+    reduce(placing, { type: "panel", panel: "story" }).placing,
+    null,
+  );
 });
 
 test("placing clears the selection, and moving remembers the object", () => {
@@ -48,13 +64,16 @@ test("a new playthrough and a replaced story reset what was in progress", () => 
   const run = reduce(busy, { type: "newRun" });
   assert.equal(run.run, start.run + 1);
   assert.equal(run.placing, null);
-  const replaced = reduce({ ...busy, tab: "story" }, { type: "storyReplaced" });
+  const replaced = reduce(
+    { ...busy, panel: "story" },
+    { type: "storyReplaced" },
+  );
   assert.equal(replaced.dialog, null);
-  assert.equal(replaced.tab, "add");
+  assert.equal(replaced.panel, null);
   assert.equal(replaced.selected, null);
 });
 
-test("each theme opens in its own light until the player moves the slider", () => {
+test("each theme opens in its own light until the player switches it", () => {
   assert.equal(nightFor(start, "woodland"), 0);
   assert.equal(nightFor(start, "moonlit"), 1);
   const dusk = reduce(start, { type: "night", theme: "woodland", value: 0.4 });
@@ -63,6 +82,8 @@ test("each theme opens in its own light until the player moves the slider", () =
   assert.equal(nightFor(dusk, "moonlit"), 1);
 });
 
-test("the system's reduced motion setting is respected from the start", () => {
+test("reduced motion is respected, and the journal starts closed on phones", () => {
   assert.equal(initialWorkspace(true).reducedMotion, true);
+  assert.equal(initialWorkspace(false, true).journalOpen, true);
+  assert.equal(initialWorkspace(false, false).journalOpen, false);
 });

@@ -1,16 +1,20 @@
 /**
  * Storyloom: header.
  *
- * The brand, the switch between playing and creating, and the field guide.
+ * The brand, the switch between playing and creating, day or night, the starting view, and the
+ * field guide.
  */
 
 import { CircleQuestionMark, Compass, PencilRuler } from "lucide-react";
 import { Link, NavLink } from "react-router";
 import { useStudio } from "../app/StudioProvider";
+import { useMode } from "../app/use-mode";
 import { loadWorld } from "../app/world-loader";
+import { WorldControls } from "./WorldControls";
 
 export function Header() {
   const { dispatch } = useStudio();
+  const mode = useMode();
   // Pointing at a mode starts loading the 3D world
   const preload = () => void loadWorld();
   return (
@@ -40,15 +44,18 @@ export function Header() {
         </NavLink>
       </nav>
 
-      <button
-        type="button"
-        className="round-button help-button"
-        aria-label="Field guide"
-        title="Field guide"
-        onClick={() => dispatch({ type: "dialog", dialog: "help" })}
-      >
-        <CircleQuestionMark size={19} aria-hidden="true" />
-      </button>
+      <div className="header-actions">
+        {mode !== "welcome" && <WorldControls />}
+        <button
+          type="button"
+          className="round-button"
+          aria-label="Field guide"
+          title="Field guide"
+          onClick={() => dispatch({ type: "dialog", dialog: "help" })}
+        >
+          <CircleQuestionMark size={19} aria-hidden="true" />
+        </button>
+      </div>
     </header>
   );
 }

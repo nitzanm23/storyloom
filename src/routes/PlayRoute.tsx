@@ -9,7 +9,7 @@
 import { useEffect, useRef } from "react";
 import { Navigate } from "react-router";
 import { useStudio } from "../app/StudioProvider";
-import { QuestCard } from "../play/QuestCard";
+import { Journal } from "../play/Journal";
 import { StoryOverlay } from "../play/StoryOverlay";
 import { storyErrors } from "../story/inspect";
 
@@ -20,7 +20,7 @@ export function PlayRoute() {
 
   useEffect(() => {
     if (blocked) {
-      dispatch({ type: "tab", tab: "story" });
+      dispatch({ type: "panel", panel: "story" });
       notify(
         "A few story threads need fixing before a playtest. Check lists them.",
       );
@@ -38,7 +38,7 @@ export function PlayRoute() {
   if (blocked) return <Navigate to="/create" replace />;
   return (
     <>
-      <QuestCard />
+      <Journal />
       <StoryOverlay />
     </>
   );

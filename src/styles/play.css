@@ -4,14 +4,65 @@
  * The adventure card with the satchel and places, conversations, sigil puzzles, and the ending.
  */
 
-/* ========== ADVENTURE CARD ========== */
+/* ========== JOURNAL ========== */
+.journal {
+  position: absolute;
+  top: var(--header-h);
+  left: var(--edge);
+  z-index: 5;
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  width: 300px;
+  max-height: calc(100svh - var(--header-h) - var(--footer-h) - 20px);
+  padding: 18px 20px 14px;
+  overflow-y: auto;
+  animation: rise 0.25s ease-out;
+}
+
+.journal-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: -6px -10px -10px 0;
+}
+
+.journal h2 {
+  font-size: 28px;
+}
+
+.journal-goal {
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.journal-toggle {
+  position: absolute;
+  top: var(--header-h);
+  left: var(--edge);
+  z-index: 5;
+  border-radius: 999px;
+}
+
+.journal-toggle .badge {
+  margin-left: 2px;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.journal-restart {
+  justify-self: start;
+  margin-left: -6px;
+}
+
 .satchel,
 .places {
   padding-top: 14px;
   border-top: 1px solid var(--line);
 }
 
-.satchel h3 {
+.satchel h3,
+.places h3 {
   margin-bottom: 6px;
 }
 
@@ -28,15 +79,10 @@
   font-size: 15px;
 }
 
-.places summary {
-  cursor: pointer;
-  font-weight: 500;
-}
-
 .places ul {
   display: grid;
   gap: 2px;
-  margin: 10px 0 0;
+  margin: 0 -8px;
   padding: 0;
   list-style: none;
 }
@@ -47,7 +93,8 @@
   justify-content: space-between;
   gap: 10px;
   width: 100%;
-  padding: 8px 10px;
+  min-height: 48px;
+  padding: 6px 10px;
   border: 0;
   border-radius: var(--radius-sm);
   background: none;
@@ -74,11 +121,11 @@
 /* ========== STORY MOMENTS ========== */
 .moment {
   position: absolute;
-  bottom: 96px;
+  bottom: calc(var(--footer-h) + 16px);
   left: 50%;
   z-index: 6;
   width: min(580px, calc(100% - 32px));
-  max-height: calc(100svh - 220px);
+  max-height: calc(100svh - var(--header-h) - var(--footer-h) - 24px);
   padding: 24px 26px;
   overflow-y: auto;
   background: var(--glass-strong);
@@ -276,10 +323,4 @@
   justify-content: center;
   gap: 10px;
   margin-top: 6px;
-}
-
-.places summary small {
-  margin-left: 4px;
-  color: var(--muted);
-  font-size: 13px;
 }

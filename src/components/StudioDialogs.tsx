@@ -41,22 +41,23 @@ function HelpContent({ close }: { close(): void }) {
       <h2 id="dialog-title">A field guide to possibility.</h2>
       <p>
         <strong>Play.</strong> Click the ground to walk, drag to look around,
-        and scroll to zoom. Click a character or an object to walk to it, or
-        choose it under Places &amp; people.
+        and scroll or pinch to zoom. Click a character or an object to walk to
+        it, or choose it in the Journal.
       </p>
       <p>
-        <strong>Create.</strong> In the workshop, choose an object under Add,
-        then click the island to place it. Its details open right away: give it
-        a name, choose what it does, and write its words.
+        <strong>Create.</strong> Press Add, choose an object, then click the
+        island where it should stand. It opens ready to write: give it a name,
+        choose what it does, and write its words. Choose any object on the
+        island to edit, move, copy, or delete it.
       </p>
       <p>
         <strong>Connect the threads.</strong> Under Conditions and rewards, a
         gate can wait for an item, and a puzzle can remember a moment that the
-        gate waits for. The Story tab shows anything that still needs fixing.
+        gate waits for. Story shows anything that still needs fixing.
       </p>
       <p>
         <strong>Keep it yours.</strong> Your story saves in this browser. Export
-        it from the Story tab to keep a copy or share it.
+        it from Story to keep a copy or share it.
       </p>
       <h3>Keyboard</h3>
       <dl className="shortcuts">
@@ -78,7 +79,7 @@ function HelpContent({ close }: { close(): void }) {
         </div>
         <div>
           <dt>Escape</dt>
-          <dd>Close a conversation, puzzle, or dialog, or stop placing</dd>
+          <dd>Close what is open, or stop placing</dd>
         </div>
       </dl>
       <label className="check-field">

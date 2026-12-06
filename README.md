@@ -48,20 +48,21 @@ It opens with a complete demo story, _The Lanternkeeper's Promise_, which has tw
 
 1. Press **Play** on the welcome screen. The island loads while you read; the moon button switches between day and night.
 2. Click the ground to walk, drag to look around, and scroll to zoom. You can also walk with **W A S D** or the arrow keys.
-3. Click a character or an object (or its name tag) to walk to it. **Places & people** lists every one of them, with what each one still needs, and walks you there without the map.
+3. Click a character or an object (or its name tag) to walk to it. The **Journal** holds your goal, your satchel, and **Places & people**: every place, with what it still needs, one tap away. On a phone it opens from a button, so the island stays in view.
 4. In a conversation, pick an answer with the mouse or the number keys **1** to **4**. Some answers need an item from your satchel or something you did earlier.
 5. A sigil puzzle takes the symbols in the right order: click them or press **1** to **4**, **Backspace** to remove the last one, and **Enter** to try. The clue is somewhere in the story.
 6. Reach an ending, then **Try another path** to play the other route.
 
 ## 🛠️ How to Create
 
-Everything happens in one panel, the **workshop**, with three tabs. On a phone it is a bottom sheet that shrinks out of the way while you place things.
+The island stays in front of you the whole time. A toolbar at the bottom opens one thing at a time, and closes it again with **Done**.
 
-1. Switch to **Create** and open **Add**. Three steps at the top show how far the story is from playable: a character, a choice for the player, and an ending.
-2. Choose an object, then click the island where it should stand. Its details open right away: its name, **what it does** (talks, is collected, is a puzzle, is an ending, or is scenery), and its words.
-3. Give characters a conversation of up to 12 parts, each with up to four answers. An answer can lead to another part or end the conversation.
-4. Connect the threads under **Conditions and rewards**: a gate can wait for an item, and a puzzle can remember a moment (such as `lantern_lit`) that the gate waits for. **Place and size** moves, resizes, and turns the object.
-5. The heading always says whether the story is **Ready to play** or how many things need fixing; the **Story** tab lists them. **Undo** and **Redo** cover every edit, and the Story tab exports, imports, and starts stories.
+1. Switch to **Create** and press **Add**. A short tray shows everything you can place and suggests what to add next.
+2. Choose an object, then click (or tap) the island where it should stand. The tray steps aside while you choose the spot.
+3. A story piece opens ready to write: its name, **what it does** (talks, is collected, is a puzzle, is an ending, or is scenery), and its words. Characters get a conversation of up to 12 parts, each with up to four answers.
+4. Connect the threads under **Conditions and rewards**: a gate can wait for an item, and a puzzle can remember a moment (such as `lantern_lit`) that the gate waits for.
+5. Click any object on the island for its quick actions: **Edit**, move, copy, or delete. **Objects** lists everything on the island.
+6. **Story** shows whether the story is ready to play and what to fix, holds its title and goal, and exports, imports, and starts stories. **Undo** and **Redo** cover every edit.
 
 ---
 
@@ -70,11 +71,11 @@ Everything happens in one panel, the **workshop**, with three tabs. On a phone i
 - **A living 3D island:** A low-poly floating island with a cottage, a pond, a stream and waterfall, a bridge to a small islet, drifting clouds, birds, and fireflies and stars that brighten as night falls. One button turns day into a starry night.
 - **Real walking:** Click-to-walk with A\* pathfinding around trees, rocks, and water, plus keyboard movement with collision. The player only interacts with what they have walked up to.
 - **Branching stories:** Conversations with up to 12 parts and four answers each; collectibles, story flags, sigil puzzles of 2 to 8 symbols, and any number of endings.
-- **A simple workshop:** One panel with three tabs (Add, Objects, Story). The common things come first and the rest is folded away: place, move, copy, resize, turn, and delete objects; edit every conversation and condition; undo and redo up to 60 steps.
-- **Built for phones too:** The workshop, conversations, and puzzles become bottom sheets, the workshop shrinks to its heading while you place an object, and the adventure card folds its list so the island stays in view.
+- **Building made simple:** A toolbar opens one thing at a time: the add tray, the objects, an object's editor, or the story. Clicking an object on the island offers its quick actions, new story pieces open ready to write, and the rarer settings are folded away. Undo and redo cover up to 60 steps.
+- **One design for every screen:** On a phone the toolbar and tray sit at the bottom, editors and the journal rise as sheets, and nothing covers the island while you place things.
 - **Story check:** Missing endings, links to deleted objects or parts, flags nothing sets, and puzzles without a valid code are listed before a playtest. A story with errors cannot be played until they are fixed.
 - **Import and export:** Stories travel as `.storyloom.json` files. Imports are checked field by field, and anything unexpected is rejected or dropped.
-- **Keyboard and screen readers:** Every action works from the keyboard, object name tags are real buttons, the workshop tabs follow the ARIA tabs pattern, and dialogs use the native `<dialog>`.
+- **Keyboard and screen readers:** Every action works from the keyboard, object name tags are real buttons, panels move focus to their title and close with Escape (keeping what was typed), and dialogs use the native `<dialog>`.
 - **Install and offline:** A PWA with maskable icons. Updates wait for your consent, because reloading ends the current playthrough.
 - A responsive layout from 390 px up, a **Reduce motion** setting that follows the system preference, and a fallback renderer for browsers without WebGL.
 
@@ -116,29 +117,29 @@ flowchart LR
 | `world/`      | The 3D engine: renderer, camera, light, landscape, player, objects, labels, input |  No   |   Yes    |
 | `app/`        | Routes, the studio layout, shared state and actions, the workspace reducer        |  Yes  |    No    |
 | `routes/`     | The welcome, play, and create screens                                             |  Yes  |    No    |
-| `play/`       | The adventure card, conversations, the sigil puzzle, and endings                  |  Yes  |    No    |
-| `create/`     | The workshop: adding objects, object details, conversations, story settings       |  Yes  |    No    |
-| `components/` | Header, bottom bar, world controls, messages, dialogs, and error screens          |  Yes  |    No    |
+| `play/`       | The journal, conversations, the sigil puzzle, and endings                         |  Yes  |    No    |
+| `create/`     | The toolbar, add tray, quick actions, and the object, objects, and story panels   |  Yes  |    No    |
+| `components/` | Header and world controls, footer, messages, dialogs, and error screens           |  Yes  |    No    |
 
 ---
 
 ## 🧪 Testing
 
-The project has **54 tests** written with [Vitest](https://vitest.dev/). Most suites run in Node against the pure story and island code; the app tests render the real React app in a simulated browser ([happy-dom](https://github.com/capricorn86/happy-dom)) with [Testing Library](https://testing-library.com/), with a stand-in for the 3D world, and use it like a player:
+The project has **55 tests** written with [Vitest](https://vitest.dev/). Most suites run in Node against the pure story and island code; the app tests render the real React app in a simulated browser ([happy-dom](https://github.com/capricorn86/happy-dom)) with [Testing Library](https://testing-library.com/), with a stand-in for the 3D world, and use it like a player:
 
 ```bash
 npm test
 ```
 
-| File                      | What it checks                                                                                                                                               |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `tests/app.test.tsx`      | The app in a simulated browser: the welcome screen, both routes played with the keyboard, the puzzle, placing and editing objects, undo, a new story, saving |
-| `tests/story.test.ts`     | The demo story, proximity and conditions, both routes to both endings, locked answers, collectibles, the story check                                         |
-| `tests/edit.test.ts`      | Adding, copying, and deleting objects without broken links, editing conversations, field cleanup, undo history                                               |
-| `tests/storage.test.ts`   | Saving and loading, an unreadable or full store, story files, the example files, rejected and cleaned imports                                                |
-| `tests/island.test.ts`    | Walking to every demo object, water and sky out of reach, the bridge, and finite geometry for every model                                                    |
-| `tests/workspace.test.ts` | The workspace reducer: selection, placing and moving, a new playthrough, a replaced story, time of day                                                       |
-| `tests/copy.test.ts`      | App text and this README use plain hyphens, never en or em dashes                                                                                            |
+| File                      | What it checks                                                                                                                                                               |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tests/app.test.tsx`      | The app in a simulated browser: the welcome screen, both routes played with the keyboard, the puzzle, placing, quick actions, and editing, Escape, undo, a new story, saving |
+| `tests/story.test.ts`     | The demo story, proximity and conditions, both routes to both endings, locked answers, collectibles, the story check                                                         |
+| `tests/edit.test.ts`      | Adding, copying, and deleting objects without broken links, editing conversations, field cleanup, undo history                                                               |
+| `tests/storage.test.ts`   | Saving and loading, an unreadable or full store, story files, the example files, rejected and cleaned imports                                                                |
+| `tests/island.test.ts`    | Walking to every demo object, water and sky out of reach, the bridge, and finite geometry for every model                                                                    |
+| `tests/workspace.test.ts` | The workspace reducer: selection, one panel at a time, placing and moving, a new playthrough, the journal, time of day                                                       |
+| `tests/copy.test.ts`      | App text and this README use plain hyphens, never en or em dashes                                                                                                            |
 
 `npm run check` runs the type check, ESLint, Prettier, and the tests together. The built app was also played through in Chrome at 390 px and 1440 px, by day and by night, and checked with `html-validate` and Lighthouse (desktop: 100 in all four categories; mobile: 93 in Performance and 100 in the rest).
 
@@ -169,8 +170,8 @@ storyloom/
 │   ├── main.tsx          # entry point: fonts, styles, error boundary, and the app
 │   ├── app/              # routes, studio layout, shared state, workspace reducer
 │   ├── routes/           # welcome, play, and create screens
-│   ├── play/             # adventure card, conversations, sigil puzzle, endings
-│   ├── create/           # the workshop: add, objects, object details, conversations, story
+│   ├── play/             # journal, conversations, sigil puzzle, endings
+│   ├── create/           # toolbar, add tray, quick actions, object, objects, and story panels
 │   ├── components/       # header, bottom bar, world controls, messages, dialogs
 │   ├── story/            # story model, play rules, edits, check, import, storage, demo story
 │   ├── island/           # island layout and pathfinding
@@ -219,29 +220,31 @@ Every push and pull request runs [`ci.yml`](.github/workflows/ci.yml): `npm run 
 
 <table>
   <tr>
-    <td width="64%" valign="top"><img src="./docs/screenshots/desktop.png" alt="Storyloom on desktop: a conversation with Finn, the lanternkeeper, over the 3D island, with the adventure card" width="100%" /></td>
+    <td width="64%" valign="top"><img src="./docs/screenshots/desktop.png" alt="Storyloom on desktop: a conversation with Finn, the lanternkeeper, over the 3D island, with the journal" width="100%" /></td>
     <td width="18%" valign="top"><img src="./docs/screenshots/mobile.png" alt="The welcome screen on mobile, with the island above it" width="100%" /></td>
-    <td width="18%" valign="top"><img src="./docs/screenshots/mobile-create.png" alt="The workshop on mobile as a bottom sheet, on the Add tab" width="100%" /></td>
+    <td width="18%" valign="top"><img src="./docs/screenshots/mobile-create.png" alt="Creating on mobile: the island with the add tray and toolbar at the bottom" width="100%" /></td>
   </tr>
 </table>
 
 <details>
-  <summary>More views (welcome, workshop, sigil puzzle, ending, night, field guide)</summary>
+  <summary>More views (welcome, add tray, editor, quick actions, puzzle, ending, night)</summary>
   <br />
   <img src="./docs/screenshots/page-welcome.jpg" alt="The welcome screen with the picture of the island" width="49%" />
-  <img src="./docs/screenshots/page-add.jpg" alt="The workshop's Add tab with the three steps and the objects to place" width="49%" />
-  <img src="./docs/screenshots/page-create.jpg" alt="Editing Finn in the workshop: what it does and its conversation" width="49%" />
+  <img src="./docs/screenshots/page-add.jpg" alt="The add tray above the toolbar, with story pieces and scenery" width="49%" />
+  <img src="./docs/screenshots/page-create.jpg" alt="Editing Finn: what it does and its conversation, beside the island" width="49%" />
+  <img src="./docs/screenshots/page-actions.jpg" alt="Quick actions for an object chosen on the island" width="49%" />
   <img src="./docs/screenshots/page-puzzle.jpg" alt="The sigil puzzle with two sigils entered" width="49%" />
   <img src="./docs/screenshots/page-ending.jpg" alt="An ending: Your story found its way" width="49%" />
   <img src="./docs/screenshots/page-night.jpg" alt="The island at night, with the panels in their night colors" width="49%" />
 </details>
 
 <details>
-  <summary>More on mobile (a conversation, placing an object, the field guide)</summary>
+  <summary>More on mobile (journal, a conversation, placing, editing)</summary>
   <br />
+  <img src="./docs/screenshots/mobile-journal.png" alt="The journal as a sheet on mobile" width="24%" />
   <img src="./docs/screenshots/mobile-conversation.png" alt="A conversation on mobile" width="24%" />
-  <img src="./docs/screenshots/mobile-placing.png" alt="Placing an object on mobile: the workshop shrinks to its heading" width="24%" />
-  <img src="./docs/screenshots/mobile-guide.png" alt="The field guide on mobile" width="24%" />
+  <img src="./docs/screenshots/mobile-placing.png" alt="Placing an object on mobile, with the whole island in view" width="24%" />
+  <img src="./docs/screenshots/mobile-editor.png" alt="Editing a new character on mobile" width="24%" />
 </details>
 
 ---

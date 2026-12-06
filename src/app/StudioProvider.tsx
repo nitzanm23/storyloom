@@ -82,9 +82,8 @@ export function useStudio(): Studio {
   return studio;
 }
 
-const prefersReducedMotion = () =>
-  typeof matchMedia === "function" &&
-  matchMedia("(prefers-reduced-motion: reduce)").matches;
+const matches = (query: string) =>
+  typeof matchMedia === "function" && matchMedia(query).matches;
 
 export function StudioProvider({
   repository,
@@ -100,7 +99,11 @@ export function StudioProvider({
     undefined,
     // A saved story that could not be read is explained in the first message
     () => ({
-      ...initialWorkspace(prefersReducedMotion()),
+      ...initialWorkspace(
+        matches("(prefers-reduced-motion: reduce)"),
+        // The journal starts open where there is room beside the island
+        !matches("(max-width: 760px)"),
+      ),
       toast: storyState.loadError,
     }),
   );
@@ -151,7 +154,12 @@ export function StudioProvider({
         }
         edit(added.story);
         dispatch({ type: "placed" });
-        dispatch({ type: "select", id: added.entity.id });
+        // A hint about an earlier missed spot no longer applies
+        dispatch({ type: "toast", text: "" });
+        // A story piece opens ready to write; scenery just stays selected
+        if (added.entity.behavior === "scenery")
+          dispatch({ type: "select", id: added.entity.id });
+        else dispatch({ type: "edit", id: added.entity.id });
         return;
       }
       dispatch({ type: "placed" });

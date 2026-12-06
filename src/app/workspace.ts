@@ -2,14 +2,15 @@
  * Storyloom: workspace state.
  *
  * Everything about the screen that is not the story or the playthrough: which object is selected,
- * what is being placed or moved, whether the workshop is open and on which tab, which dialog is open,
- * the current message, day or night, and motion preferences. A reducer keeps every change in one
- * place and easy to test.
+ * what is being placed or moved, which creating panel is open, whether the journal is open, which
+ * dialog is open, the current message, day or night, and motion preferences. A reducer keeps every
+ * change in one place and easy to test.
  */
 
 import { THEMES, type EntityKind, type Theme } from "../story/model";
 
-export type WorkshopTab = "add" | "objects" | "object" | "story";
+/** The panel open while creating: the shelf, the objects list, one object, or the story. */
+export type Panel = "add" | "objects" | "object" | "story";
 export type DialogKind = "help" | "new" | "demo" | "restart";
 
 export interface Workspace {
@@ -18,8 +19,9 @@ export interface Workspace {
   placing: EntityKind | "spawn" | null;
   /** The object being moved to a new spot, or null when placing a new one. */
   moving: string | null;
-  workshopOpen: boolean;
-  tab: WorkshopTab;
+  panel: Panel | null;
+  /** Whether the adventure journal is open while playing. */
+  journalOpen: boolean;
   dialog: DialogKind | null;
   toast: string;
   /** The time of day the player chose, remembered for the theme it was chosen under. */
@@ -33,11 +35,12 @@ export interface Workspace {
 
 export type WorkspaceAction =
   | { type: "select"; id: string | null }
+  | { type: "edit"; id: string }
+  | { type: "panel"; panel: Panel | null }
   | { type: "place"; kind: EntityKind | "spawn" | null }
   | { type: "move"; id: string; kind: EntityKind }
   | { type: "placed" }
-  | { type: "workshop"; open: boolean; tab?: WorkshopTab }
-  | { type: "tab"; tab: WorkshopTab }
+  | { type: "journal"; open: boolean }
   | { type: "dialog"; dialog: DialogKind | null }
   | { type: "toast"; text: string }
   | { type: "night"; theme: Theme; value: number }
@@ -47,14 +50,17 @@ export type WorkspaceAction =
   | { type: "worldReady" }
   | { type: "worldError"; message: string };
 
-/** The workspace on load, respecting the system's reduced motion setting. */
-export function initialWorkspace(reducedMotion = false): Workspace {
+/** The workspace on load, respecting the system's reduced motion setting and the screen size. */
+export function initialWorkspace(
+  reducedMotion = false,
+  wide = true,
+): Workspace {
   return {
     selected: null,
     placing: null,
     moving: null,
-    workshopOpen: true,
-    tab: "add",
+    panel: null,
+    journalOpen: wide,
     dialog: null,
     toast: "",
     night: null,
@@ -71,24 +77,37 @@ export function workspaceReducer(
 ): Workspace {
   switch (action.type) {
     case "select":
-      // Selecting an object opens its details in the workshop
-      return action.id
-        ? { ...state, selected: action.id, workshopOpen: true, tab: "object" }
-        : { ...state, selected: null };
-    case "place":
-      return { ...state, placing: action.kind, moving: null, selected: null };
-    case "move":
-      return { ...state, placing: action.kind, moving: action.id };
-    case "placed":
-      return { ...state, placing: null, moving: null, workshopOpen: true };
-    case "workshop":
+      // Choosing an object on the island shows its quick actions; an open editor follows it
       return {
         ...state,
-        workshopOpen: action.open,
-        tab: action.tab ?? state.tab,
+        selected: action.id,
+        panel: !action.id && state.panel === "object" ? null : state.panel,
       };
-    case "tab":
-      return { ...state, tab: action.tab, workshopOpen: true };
+    case "edit":
+      return { ...state, selected: action.id, panel: "object", placing: null };
+    case "panel":
+      return { ...state, panel: action.panel, placing: null, moving: null };
+    case "place":
+      // Placing needs the whole island, so every panel closes
+      return {
+        ...state,
+        placing: action.kind,
+        moving: null,
+        selected: null,
+        panel: null,
+      };
+    case "move":
+      return {
+        ...state,
+        placing: action.kind,
+        moving: action.id,
+        selected: action.id,
+        panel: null,
+      };
+    case "placed":
+      return { ...state, placing: null, moving: null };
+    case "journal":
+      return { ...state, journalOpen: action.open };
     case "dialog":
       return { ...state, dialog: action.dialog };
     case "toast":
@@ -113,8 +132,7 @@ export function workspaceReducer(
         placing: null,
         moving: null,
         dialog: null,
-        workshopOpen: true,
-        tab: "add",
+        panel: null,
       };
     case "worldReady":
       return state.worldReady ? state : { ...state, worldReady: true };
