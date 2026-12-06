@@ -1,0 +1,321 @@
+/**
+ * Storyloom: smaller screens.
+ *
+ * Narrower desktops pull the panels closer. On phones the adventure card sits under the header,
+ * and the workshop, conversations, and puzzles become bottom sheets. While an object is being
+ * placed, the workshop shrinks to its heading so the whole island can be tapped.
+ */
+
+/* ========== NARROW DESKTOP ========== */
+@media (max-width: 1180px) {
+  :root {
+    --edge: 24px;
+  }
+
+  .side-card {
+    width: 260px;
+  }
+
+  .workshop {
+    width: 360px;
+  }
+
+  [data-mode="create"] .world-controls {
+    right: 408px;
+  }
+
+  .placing-banner {
+    left: calc((100% - 384px) / 2);
+    max-width: calc(100% - 420px);
+  }
+}
+
+/* ========== TABLET ========== */
+@media (max-width: 980px) {
+  .brand-tagline {
+    display: none;
+  }
+
+  /* The workshop becomes a bottom sheet from here down */
+  .workshop {
+    top: auto;
+    right: var(--edge);
+    bottom: 56px;
+    left: var(--edge);
+    width: auto;
+    max-width: 640px;
+    height: 56svh;
+    margin: 0 auto;
+  }
+
+  .workshop[data-open="false"],
+  [data-placing="true"] .workshop {
+    height: auto;
+  }
+
+  [data-placing="true"] .workshop-body {
+    display: none;
+  }
+
+  [data-mode="create"] .world-controls {
+    right: var(--edge);
+    bottom: auto;
+    top: 76px;
+    display: flex;
+  }
+
+  .placing-banner {
+    left: 50%;
+    max-width: calc(100% - 2 * var(--edge));
+  }
+
+  [data-mode="create"] .toast-region {
+    bottom: calc(56svh + 66px);
+  }
+
+  [data-mode="create"][data-placing="true"] .toast-region {
+    bottom: 130px;
+  }
+}
+
+/* ========== PHONE ========== */
+@media (max-width: 760px) {
+  :root {
+    --edge: 12px;
+  }
+
+  body {
+    font-size: 15px;
+  }
+
+  .studio {
+    min-height: 560px;
+  }
+
+  /* Header: the mark, the mode switch, and help */
+  .studio-header {
+    top: 10px;
+    grid-template-columns: auto 1fr auto;
+    gap: 8px;
+  }
+
+  /* The name stays readable to screen readers; the mark alone shows */
+  .brand-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .brand-mark {
+    width: 38px;
+    height: 38px;
+  }
+
+  .mode-switch {
+    justify-self: center;
+  }
+
+  .mode-switch a {
+    min-height: 38px;
+    padding: 0 16px;
+  }
+
+  .help-button {
+    width: 40px;
+    height: 40px;
+  }
+
+  /* Welcome: low on the screen, so the island shows above it */
+  .welcome {
+    top: auto;
+    right: var(--edge);
+    bottom: 44px;
+    left: var(--edge);
+    width: auto;
+    gap: 12px;
+    padding: 22px;
+    transform: none;
+    animation-name: rise;
+  }
+
+  .welcome h1 {
+    font-size: 34px;
+  }
+
+  .welcome-intro {
+    font-size: 15px;
+  }
+
+  .welcome-actions > * {
+    flex: 1 1 100%;
+  }
+
+  /* Adventure card under the header, the places list folded */
+  .side-card {
+    top: 60px;
+    right: var(--edge);
+    width: auto;
+    max-height: 44svh;
+    gap: 8px;
+    padding: 14px 16px;
+  }
+
+  .side-card h2 {
+    font-size: 21px;
+  }
+
+  .quest-card > p:not(.overline) {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  .satchel,
+  .places {
+    padding-top: 8px;
+  }
+
+  /* A conversation, puzzle, or ending has the screen to itself */
+  [data-moment="true"] .quest-card {
+    display: none;
+  }
+
+  /* Name tags crowd a small screen; Places & people lists the same places as larger buttons */
+  .world-label {
+    display: none;
+  }
+
+  /* World controls: a small row above the bottom bar */
+  .world-controls,
+  [data-mode="create"] .world-controls {
+    top: auto;
+    right: var(--edge);
+    bottom: 36px;
+    display: flex;
+    gap: 8px;
+  }
+
+  [data-mode="create"] .world-controls {
+    display: none;
+  }
+
+  .world-controls .round-button {
+    width: 40px;
+    height: 40px;
+  }
+
+  /* Bottom sheets */
+  .moment {
+    bottom: 34px;
+    width: calc(100% - 2 * var(--edge));
+    max-height: 62svh;
+    padding: 18px;
+  }
+
+  .moment-title h2 {
+    font-size: 23px;
+  }
+
+  .moment-text {
+    font-size: 16px;
+  }
+
+  .sigil-keys {
+    gap: 6px;
+  }
+
+  .ending {
+    padding: 26px 22px;
+  }
+
+  .ending h2 {
+    font-size: 28px;
+  }
+
+  .workshop {
+    bottom: 34px;
+    height: 60svh;
+  }
+
+  .workshop-heading {
+    padding: 8px 6px 8px 16px;
+  }
+
+  .workshop-heading h2 {
+    font-size: 19px;
+  }
+
+  .workshop-panel {
+    padding: 14px 14px 20px;
+  }
+
+  .shelf {
+    gap: 6px;
+  }
+
+  .shelf button {
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .shelf-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .placing-banner {
+    top: 60px;
+    width: calc(100% - 2 * var(--edge));
+    border-radius: var(--radius);
+    font-size: 14px;
+  }
+
+  .toast-region {
+    bottom: 84px;
+  }
+
+  [data-mode="create"] .toast-region {
+    bottom: calc(60svh + 44px);
+  }
+
+  .toast {
+    font-size: 14px;
+  }
+
+  /* Bottom bar: the credit only */
+  .bottom-bar {
+    bottom: 6px;
+    justify-content: center;
+  }
+
+  [data-mode="play"] .bottom-bar {
+    justify-content: flex-start;
+  }
+
+  .story-location {
+    display: none;
+  }
+
+  .credit {
+    font-size: 12px;
+    text-align: center;
+  }
+
+  [data-mode="play"] .credit {
+    text-align: left;
+  }
+
+  .credit p:first-child {
+    display: none;
+  }
+
+  .modal-body {
+    padding: 18px 20px 22px;
+  }
+
+  .modal h2 {
+    font-size: 26px;
+  }
+}

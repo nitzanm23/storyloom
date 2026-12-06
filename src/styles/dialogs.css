@@ -1,0 +1,92 @@
+/**
+ * Storyloom: dialogs.
+ *
+ * The modal used for the field guide, the new-story form, and confirmations.
+ */
+
+/* ========== MODAL ========== */
+.modal {
+  width: min(560px, calc(100% - 32px));
+  max-height: calc(100svh - 48px);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--glass-strong);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+}
+
+.modal::backdrop {
+  background: rgba(36, 51, 44, 0.35);
+  backdrop-filter: blur(3px);
+}
+
+.modal-body {
+  display: grid;
+  gap: 14px;
+  padding: 22px 28px 28px;
+}
+
+.modal-body form {
+  display: grid;
+  gap: 14px;
+}
+
+.modal-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-right: -10px;
+}
+
+.modal h2 {
+  font-size: 32px;
+}
+
+.modal h3 {
+  margin-top: 6px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.modal p {
+  line-height: 1.6;
+}
+
+.modal .field {
+  margin-bottom: 0;
+}
+
+.shortcuts {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  font-size: 15px;
+}
+
+.shortcuts div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+
+.shortcuts dt {
+  font-weight: 600;
+}
+
+.shortcuts dd {
+  margin: 0;
+  color: var(--muted);
+  text-align: right;
+}
+
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 6px;
+}

@@ -1,0 +1,457 @@
+/**
+ * Storyloom: studio layout.
+ *
+ * The full-screen world and everything floating over it: header, side cards, time of day, camera
+ * controls, bottom bar, messages, and the welcome screen.
+ */
+
+/* ========== STUDIO ========== */
+.studio {
+  position: relative;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--ink);
+}
+
+.stage {
+  outline: none;
+}
+
+/* ========== WORLD ========== */
+.world-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background: var(--sky);
+}
+
+.world-canvas canvas,
+.world-canvas svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.world-poster img {
+  position: absolute;
+  inset: 0;
+  z-index: -4;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.world-loading {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 3;
+  padding: 10px 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--glass-strong);
+  box-shadow: var(--shadow-soft);
+  font-weight: 500;
+  transform: translate(-50%, -50%);
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.6;
+  }
+}
+
+.world-wash {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(234, 241, 233, 0.18),
+    transparent 22%,
+    transparent 72%,
+    rgba(229, 236, 228, 0.5)
+  );
+}
+
+[data-time="night"] .world-poster img {
+  position: absolute;
+  inset: 0;
+  z-index: -4;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.world-loading {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 3;
+  padding: 10px 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--glass-strong);
+  box-shadow: var(--shadow-soft);
+  font-weight: 500;
+  transform: translate(-50%, -50%);
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.6;
+  }
+}
+
+.world-wash {
+  background: linear-gradient(
+    180deg,
+    rgba(30, 45, 67, 0.15),
+    transparent 70%,
+    rgba(30, 45, 67, 0.6)
+  );
+}
+
+.world-label {
+  position: absolute;
+  z-index: 1;
+  min-height: 26px;
+  padding: 3px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--glass-strong);
+  box-shadow: var(--shadow-soft);
+  font-size: 13px;
+  white-space: nowrap;
+  transform: translate(-50%, -100%);
+}
+
+.world-label:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.world-label:disabled {
+  opacity: 0.35;
+}
+
+/* ========== HEADER ========== */
+.studio-header {
+  position: absolute;
+  top: 24px;
+  right: var(--edge);
+  left: var(--edge);
+  z-index: 5;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-self: start;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.brand-mark {
+  border-radius: 12px;
+  box-shadow: var(--shadow-soft);
+}
+
+.brand-name {
+  display: grid;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.brand-tagline {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+.mode-switch {
+  display: flex;
+  gap: 4px;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--glass);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(14px);
+}
+
+.mode-switch a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 20px;
+  border-radius: 999px;
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.mode-switch a:hover {
+  background: var(--soft);
+}
+
+.mode-switch a.active {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.help-button {
+  justify-self: end;
+}
+
+/* ========== SIDE CARDS ========== */
+.side-card {
+  position: absolute;
+  top: 118px;
+  left: var(--edge);
+  z-index: 4;
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  width: 280px;
+  max-height: calc(100svh - 210px);
+  padding: 24px;
+  overflow-y: auto;
+}
+
+.side-card h2 {
+  font-size: 30px;
+}
+
+.side-card > p:not(.overline) {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ========== WORLD CONTROLS ========== */
+.world-controls {
+  position: absolute;
+  right: var(--edge);
+  bottom: 110px;
+  z-index: 4;
+  display: grid;
+  gap: 12px;
+}
+
+/* The workshop takes the right side while creating */
+[data-mode="create"] .world-controls {
+  right: 448px;
+}
+
+/* ========== BOTTOM BAR ========== */
+.bottom-bar {
+  position: absolute;
+  right: var(--edge);
+  bottom: 18px;
+  left: var(--edge);
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 13px;
+}
+
+.story-location {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+}
+
+.story-location span {
+  display: grid;
+}
+
+.story-location small {
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.credit {
+  color: var(--muted);
+  text-align: right;
+}
+
+.credit-link {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.credit-link:hover {
+  color: var(--accent);
+}
+
+.credit-link svg {
+  vertical-align: -2px;
+}
+
+/* ========== MESSAGES ========== */
+.toast-region {
+  position: absolute;
+  bottom: 84px;
+  left: 50%;
+  z-index: 8;
+  width: min(560px, calc(100% - 32px));
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 10px 10px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--glass-strong);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  font-size: 15px;
+  pointer-events: auto;
+  animation: rise 0.3s ease-out;
+}
+
+.toast > svg {
+  color: var(--gold);
+}
+
+.toast span {
+  flex: 1;
+}
+
+.update-card {
+  position: absolute;
+  top: 90px;
+  left: 50%;
+  z-index: 9;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: min(520px, calc(100% - 32px));
+  padding: 12px 12px 12px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--glass-strong);
+  box-shadow: var(--shadow);
+  font-size: 14px;
+  transform: translateX(-50%);
+}
+
+.update-card div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.update-card .solid-button {
+  min-height: 36px;
+  padding: 0 14px;
+  white-space: nowrap;
+}
+
+.world-error {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 7;
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  width: min(420px, calc(100% - 32px));
+  padding: 28px;
+  transform: translate(-50%, -50%);
+}
+
+.world-error h2 {
+  font-size: 28px;
+}
+
+/* ========== WELCOME ========== */
+.welcome {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--edge) + 40px);
+  z-index: 4;
+  display: grid;
+  justify-items: start;
+  gap: 18px;
+  width: min(500px, calc(100% - 2 * var(--edge)));
+  padding: 36px;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: var(--glass);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(14px);
+  transform: translateY(-50%);
+  animation: rise-centered 0.5s ease-out;
+}
+
+.welcome h1 {
+  font-size: clamp(38px, 4.4vw, 56px);
+}
+
+.welcome h1 em {
+  color: var(--accent);
+}
+
+.welcome-intro {
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.begin-button {
+  min-height: 52px;
+  padding: 0 26px;
+  font-size: 17px;
+}
+
+.welcome-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.welcome-footnote {
+  color: var(--muted);
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-style: italic;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes rise-centered {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-50% + 10px));
+  }
+}

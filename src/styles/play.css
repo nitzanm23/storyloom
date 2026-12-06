@@ -1,0 +1,285 @@
+/**
+ * Storyloom: play screen.
+ *
+ * The adventure card with the satchel and places, conversations, sigil puzzles, and the ending.
+ */
+
+/* ========== ADVENTURE CARD ========== */
+.satchel,
+.places {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.satchel h3 {
+  margin-bottom: 6px;
+}
+
+.satchel ul {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.satchel p {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.places summary {
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.places ul {
+  display: grid;
+  gap: 2px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.places button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  text-align: left;
+}
+
+.places button:hover:not(:disabled) {
+  background: var(--soft);
+}
+
+.places button span {
+  display: grid;
+}
+
+.places small {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.places svg {
+  color: var(--muted);
+}
+
+/* ========== STORY MOMENTS ========== */
+.moment {
+  position: absolute;
+  bottom: 96px;
+  left: 50%;
+  z-index: 6;
+  width: min(580px, calc(100% - 32px));
+  max-height: calc(100svh - 220px);
+  padding: 24px 26px;
+  overflow-y: auto;
+  background: var(--glass-strong);
+  transform: translateX(-50%);
+  animation: rise-under 0.3s ease-out;
+}
+
+@keyframes rise-under {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 10px);
+  }
+}
+
+.moment-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.moment-title > div {
+  flex: 1;
+}
+
+.moment-title h2 {
+  font-size: 28px;
+}
+
+.medallion {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--accent);
+  font-size: 20px;
+}
+
+.moment-text {
+  margin-bottom: 18px;
+  font-size: 17px;
+  line-height: 1.65;
+  white-space: pre-line;
+}
+
+.choices {
+  display: grid;
+  gap: 10px;
+}
+
+.choices button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--soft);
+  text-align: left;
+}
+
+.choices button:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--field);
+}
+
+.choices button span {
+  flex: 1;
+}
+
+.choices button > svg {
+  color: var(--accent);
+}
+
+.choices small {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* ========== SIGIL PUZZLE ========== */
+.sigil-attempt {
+  display: grid;
+  min-height: 56px;
+  margin-bottom: 14px;
+  place-items: center;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  font-size: 28px;
+  letter-spacing: 0.2em;
+}
+
+.sigil-attempt small {
+  color: var(--muted);
+  font-size: 14px;
+  letter-spacing: normal;
+}
+
+.sigil-keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.sigil-keys button {
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  padding: 12px 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--soft);
+  font-size: 13px;
+}
+
+.sigil-keys button:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.sigil-keys strong {
+  color: var(--accent);
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.puzzle-feedback {
+  margin-top: 14px;
+  color: var(--danger);
+  font-size: 15px;
+}
+
+.moment-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+/* ========== ENDING ========== */
+.ending {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 6;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  width: min(520px, calc(100% - 32px));
+  padding: 36px;
+  background: var(--glass-strong);
+  text-align: center;
+  transform: translate(-50%, -50%);
+  animation: rise-ending 0.5s ease-out;
+}
+
+@keyframes rise-ending {
+  from {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% + 12px));
+  }
+}
+
+.ending h2 {
+  font-size: 36px;
+}
+
+.ending h2:focus {
+  outline: none;
+}
+
+.ending > p:not(.overline) {
+  font-size: 17px;
+  line-height: 1.65;
+  white-space: pre-line;
+}
+
+.ending-star {
+  color: var(--gold);
+  font-size: 34px;
+  line-height: 1;
+}
+
+.ending-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.places summary small {
+  margin-left: 4px;
+  color: var(--muted);
+  font-size: 13px;
+}
