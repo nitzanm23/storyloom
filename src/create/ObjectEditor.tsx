@@ -199,6 +199,7 @@ export function ObjectEditor() {
             </span>
             <input
               type="range"
+              name="scale"
               min="0.5"
               max="1.8"
               step="0.1"
@@ -212,6 +213,7 @@ export function ObjectEditor() {
             </span>
             <input
               type="range"
+              name="rotation"
               min="0"
               max="360"
               step="15"

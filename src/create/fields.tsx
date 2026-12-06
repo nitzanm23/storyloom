@@ -10,6 +10,13 @@ import { useId, useState, type ReactNode } from "react";
 import type { Story } from "../story/model";
 import { cleanFlag } from "../story/edit";
 
+/** A form field name from its label, such as "the-player-says" for "The player says". */
+const fieldName = (label: string) =>
+  label
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
 interface TextFieldProps {
   label: string;
   value: string;
@@ -48,6 +55,7 @@ export function TextField({
     maxLength: max,
     required,
     placeholder,
+    name: fieldName(label),
     "aria-describedby": hint ? hintId : undefined,
     onChange: (e: { target: { value: string } }) =>
       setDraft(clean(e.target.value)),
@@ -115,7 +123,11 @@ export function ItemSelect({
   return (
     <label className="field">
       <span>{label}</span>
-      <select value={value} onChange={(e) => onChange(e.target.value)}>
+      <select
+        name={fieldName(label)}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+      >
         <option value="">None</option>
         {value && !items.some((i) => i.id === value) && (
           <option value={value}>Missing item (choose another)</option>

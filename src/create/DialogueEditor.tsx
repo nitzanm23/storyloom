@@ -131,6 +131,7 @@ export function DialogueEditor({ entity, story, onChange }: Props) {
                         <label className="field">
                           <span>Then</span>
                           <select
+                            name="next"
                             value={c.next}
                             onChange={(e) => {
                               if (e.target.value !== NEW_PART)

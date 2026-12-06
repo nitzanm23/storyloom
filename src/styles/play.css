@@ -329,7 +329,7 @@
 /* ========== BESIDE THE JOURNAL ========== */
 /* Where the journal stands beside the island, story moments and messages center in the space
    to its right, so nothing covers it */
-@media (min-width: 981px), (min-width: 761px) and (orientation: landscape) {
+@media (min-width: 1001px), (min-width: 761px) and (max-height: 500px) {
   [data-journal="open"] .moment,
   [data-journal="open"] .ending,
   [data-journal="open"] .toast-region {

@@ -1,8 +1,8 @@
 /**
  * StoryLoom: smaller screens.
  *
- * Narrower desktops pull everything closer. On phones and upright tablets the journal becomes a short
- * card under the island. On phones the header and footer shrink, the toolbar and add tray sit at the
+ * Narrower desktops pull everything closer. Under 1000 px the journal becomes a short card under the
+ * island. On phones the header and footer shrink, the toolbar and add tray sit at the
  * bottom, and the editing panels and story moments rise from the bottom as sheets. On the smallest
  * phones the header shrinks to fit one row, and phones held sideways keep the desktop arrangement in
  * a shorter frame.
@@ -326,8 +326,9 @@
 }
 
 /* ========== COMPACT JOURNAL ========== */
-/* Phones, and tablets held upright: a short card under the island, the places in one row */
-@media (max-width: 760px), (max-width: 980px) and (orientation: portrait) {
+/* Every screen under 1000 px wide (except phones held sideways, which are too short): a short
+   card under the island, the places in one row */
+@media (max-width: 1000px) and (min-height: 501px), (max-width: 760px) {
   .journal {
     top: auto;
     right: var(--edge);

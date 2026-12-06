@@ -85,6 +85,7 @@ function HelpContent({ close }: { close(): void }) {
       <label className="check-field">
         <input
           type="checkbox"
+          name="reducedMotion"
           checked={workspace.reducedMotion}
           onChange={(e) =>
             dispatch({ type: "reducedMotion", value: e.target.checked })

@@ -112,6 +112,7 @@ export function StoryPanel() {
       <label className="field">
         <span>Light</span>
         <select
+          name="theme"
           value={story.theme}
           onChange={(e) => edit({ ...story, theme: e.target.value as Theme })}
         >
@@ -175,6 +176,7 @@ export function StoryPanel() {
       <input
         ref={file}
         type="file"
+        name="storyFile"
         accept="application/json,.json"
         hidden
         aria-label="Import a story file"
