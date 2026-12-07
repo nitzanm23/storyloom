@@ -218,6 +218,12 @@ test("a new object is chosen, placed with a click, and opens ready to edit", asy
   );
   await user.click(screen.getByRole("radio", { name: /Ending/ }));
   assert.ok(screen.getByLabelText("Ending text"));
+  // The size and turn sliders are named by their labels, not by the numbers beside them
+  assert.equal(
+    screen.getByRole("slider", { name: "Size" }).getAttribute("aria-valuetext"),
+    "1.0 times",
+  );
+  assert.ok(screen.getByRole("slider", { name: "Turn" }));
   await user.click(screen.getByRole("button", { name: "Done" }));
   assert.equal(screen.queryByLabelText("Ending text"), null);
   assert.ok(screen.getByRole("button", { name: "Edit" }));

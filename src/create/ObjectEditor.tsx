@@ -193,31 +193,35 @@ export function ObjectEditor() {
           </small>
         </summary>
         <div className="range-pair">
-          <label className="field">
+          <label className="field" htmlFor="object-scale">
             <span>
-              Size <output>{e.scale.toFixed(1)}×</output>
+              Size <output aria-hidden="true">{e.scale.toFixed(1)}×</output>
             </span>
             <input
+              id="object-scale"
               type="range"
               name="scale"
               min="0.5"
               max="1.8"
               step="0.1"
               value={e.scale}
+              aria-valuetext={`${e.scale.toFixed(1)} times`}
               onChange={(ev) => patch({ scale: Number(ev.target.value) })}
             />
           </label>
-          <label className="field">
+          <label className="field" htmlFor="object-rotation">
             <span>
-              Turn <output>{e.rotation}°</output>
+              Turn <output aria-hidden="true">{e.rotation}°</output>
             </span>
             <input
+              id="object-rotation"
               type="range"
               name="rotation"
               min="0"
               max="360"
               step="15"
               value={e.rotation}
+              aria-valuetext={`${e.rotation} degrees`}
               onChange={(ev) => patch({ rotation: Number(ev.target.value) })}
             />
           </label>
