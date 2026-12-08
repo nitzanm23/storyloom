@@ -125,7 +125,7 @@ flowchart LR
 
 ## 🧪 Testing
 
-The project has **57 tests** written with [Vitest](https://vitest.dev/). Most suites run in Node against the pure story and island code; the app tests render the real React app in a simulated browser ([happy-dom](https://github.com/capricorn86/happy-dom)) with [Testing Library](https://testing-library.com/), with a stand-in for the 3D world, and use it like a player:
+The project has **57 tests** written with [Vitest](https://vitest.dev/). Most suites run in Node against the pure story and island code; the app tests render the real React app in a simulated browser ([happy-dom](https://github.com/capricorn86/happy-dom), chosen over jsdom because it implements the native `<dialog>` methods `showModal()` and `close()` that the app's dialogs use) with [Testing Library](https://testing-library.com/), with a stand-in for the 3D world, and use it like a player:
 
 ```bash
 npm test
@@ -154,7 +154,7 @@ npm test
 - **Lucide:** icons, imported one by one
 - **DM Sans** and **DM Serif Display:** self-hosted with Fontsource
 - **Vitest** with **happy-dom**, **Testing Library**, and **user-event** for the app tests
-- **ESLint 10 + typescript-eslint + React Hooks rules, Prettier**
+- **ESLint 10** with typescript-eslint, React Hooks, and JSX accessibility rules ([jsx-a11y-x](https://github.com/eslint-community/eslint-plugin-jsx-a11y-x)), and **Prettier**
 - **GitHub Actions:** checks, build, HTML validation, Lighthouse CI, and GitHub Pages deployment
 
 ---

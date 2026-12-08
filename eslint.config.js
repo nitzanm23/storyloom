@@ -1,13 +1,15 @@
 /**
  * StoryLoom: ESLint config.
  *
- * Recommended JavaScript and TypeScript rules, the rules of React hooks, and Prettier handling
- * formatting.
+ * Recommended JavaScript and TypeScript rules, the rules of React hooks, accessibility rules for
+ * the JSX (eslint-plugin-jsx-a11y-x, the ESLint community's maintained edition of jsx-a11y, which
+ * supports ESLint 10), and Prettier handling formatting.
  */
 
 import js from "@eslint/js";
 import tseslint from "typescript-eslint";
 import reactHooks from "eslint-plugin-react-hooks";
+import jsxA11y from "eslint-plugin-jsx-a11y-x";
 import globals from "globals";
 import prettier from "eslint-config-prettier";
 
@@ -31,5 +33,6 @@ export default tseslint.config(
     languageOptions: { globals: globals.browser },
   },
   reactHooks.configs.flat.recommended,
+  { files: ["src/**/*.tsx"], ...jsxA11y.configs.recommended },
   prettier,
 );
