@@ -504,6 +504,17 @@
   }
 }
 
+/* Under 360 px the mode switch shows its words without icons, so the four round buttons still fit */
+@media (max-width: 360px) {
+  .mode-switch svg {
+    display: none;
+  }
+
+  .mode-switch a {
+    padding: 0 10px;
+  }
+}
+
 /* ========== PHONES HELD SIDEWAYS ========== */
 @media (max-height: 500px) and (orientation: landscape) {
   :root {

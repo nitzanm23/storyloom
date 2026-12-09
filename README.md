@@ -69,6 +69,7 @@ The island stays in front of you the whole time. A toolbar at the bottom opens o
 ## ✨ Features
 
 - **A living 3D island:** A low-poly floating island with a cottage, a pond, a stream and waterfall, a bridge to a small islet, drifting clouds, birds, and fireflies and stars that brighten as night falls. One button turns day into a starry night.
+- **An island you can hear:** Turn the sound on and the island answers: a soft chord and the wind, birds by day and crickets by night, crossfading as the light changes, and a short chime for each story moment (meeting someone, collecting an item, solving a puzzle, reaching an ending). It stays off until you ask for it, goes quiet in a hidden tab, and remembers your choice.
 - **Real walking:** Click-to-walk with A\* pathfinding around trees, rocks, and water, plus keyboard movement with collision. The player only interacts with what they have walked up to.
 - **Branching stories:** Conversations with up to 12 parts and four answers each; collectibles, story flags, sigil puzzles of 2 to 8 symbols, and any number of endings.
 - **Building made simple:** A toolbar opens one thing at a time: the add tray, the objects, an object's editor, or the story. Clicking an object on the island offers its quick actions, new story pieces open ready to write, and the rarer settings are folded away. Undo and redo cover up to 60 steps.
@@ -86,13 +87,14 @@ The island stays in front of you the whole time. A toolbar at the bottom opens o
 - **A pure story engine:** The rules of play (`story/runtime.ts`) are pure functions from a story and a session to a new session. Playing never changes the story, and every rule is tested without a browser.
 - **React outside, Three.js inside:** React owns the screens and the state; the 3D world is a separate engine (`world/engine.ts`) with a small API (`update`, `visit`, `resetCamera`, `dispose`) and events back to React. The engine is split into modules for the renderer, camera, lighting, landscape, ambience, player, story objects, labels, and input.
 - **3D only when it is needed:** The welcome screen shows a picture of the island (a 17 KB WebP). Three.js and the live world load when the visitor heads to Play or Create, and pointing at those buttons starts the download early. The first page scores 100 for performance in Lighthouse on desktop and 93 on mobile, and the build check fails if Three.js ever ends up in the entry script.
+- **Sound made in code:** `sound/soundscape.ts` builds every sound with the Web Audio API (oscillators, filtered noise, gentle compression) instead of playing audio files, so nothing extra downloads, nothing needs a license, and the sound follows the world. Which chime a moment gets is a pure function of the playthrough (`sound/cues.ts`), tested on its own; the engine is tested against a stand-in `AudioContext`.
 - **Files stay files offline:** The service worker answers page addresses with the app, but never addresses that end in a file name, so `sitemap.xml` always comes from the server.
 - **One place for each rule:** A workspace reducer holds the screen state, a `StudioProvider` context exposes the actions, and every edit is a pure function in `story/edit.ts` that cleans up its own references (deleting an item clears every condition that used it).
 - **Undo that matches how people type:** Text fields keep a draft and commit on blur, so a sentence is one undo step, not one per letter. Edits that change nothing are not recorded.
 - **Safe saving:** If the saved story cannot be read, the demo opens and autosave stays off until you choose a new story, so the unreadable copy is never overwritten. Storage goes through a `StoryRepository` interface, so a server can replace the browser without touching the components.
 - **Validated imports:** `story/parse.ts` checks every field, limit, and position (objects must stand on walkable ground), rejects duplicate ids, and drops undeclared properties. Story text is always rendered as text, never as HTML.
 - **Hash routing on purpose:** The three screens are routes (`#/`, `#/play`, `#/create`) with React Router. GitHub Pages serves static files only and cannot send every path to `index.html`, so the routes live in the address's hash.
-- **One origin, many projects:** The storage key follows the `storyloom:story:v1` convention because my projects share one GitHub Pages origin.
+- **One origin, many projects:** The storage keys follow the `storyloom:story:v1` convention (with `storyloom:sound:v1` for the sound choice) because my projects share one GitHub Pages origin.
 
 ---
 
@@ -125,21 +127,22 @@ flowchart LR
 
 ## 🧪 Testing
 
-The project has **57 tests** written with [Vitest](https://vitest.dev/). Most suites run in Node against the pure story and island code; the app tests render the real React app in a simulated browser ([happy-dom](https://github.com/capricorn86/happy-dom), chosen over jsdom because it implements the native `<dialog>` methods `showModal()` and `close()` that the app's dialogs use) with [Testing Library](https://testing-library.com/), with a stand-in for the 3D world, and use it like a player:
+The project has **67 tests** written with [Vitest](https://vitest.dev/). Most suites run in Node against the pure story and island code; the app tests render the real React app in a simulated browser ([happy-dom](https://github.com/capricorn86/happy-dom), chosen over jsdom because it implements the native `<dialog>` methods `showModal()` and `close()` that the app's dialogs use) with [Testing Library](https://testing-library.com/), with a stand-in for the 3D world, and use it like a player:
 
 ```bash
 npm test
 ```
 
-| File                      | What it checks                                                                                                                                                                                   |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `tests/app.test.tsx`      | The app in a simulated browser: the welcome screen, both routes played with the keyboard, the puzzle, placing, quick actions, editing, growing a conversation, Escape, undo, a new story, saving |
-| `tests/story.test.ts`     | The demo story, proximity and conditions, both routes to both endings, locked answers, collectibles, the story check                                                                             |
-| `tests/edit.test.ts`      | Adding, copying, and deleting objects without broken links, editing conversations, field cleanup, undo history                                                                                   |
-| `tests/storage.test.ts`   | Saving and loading, an unreadable or full store, story files, the example files, rejected and cleaned imports                                                                                    |
-| `tests/island.test.ts`    | Walking to every demo object, water and sky out of reach, the bridge, and finite geometry for every model                                                                                        |
-| `tests/workspace.test.ts` | The workspace reducer: selection, one panel at a time, placing and moving, a new playthrough, the journal, time of day                                                                           |
-| `tests/copy.test.ts`      | App text and this README use plain hyphens, never en or em dashes                                                                                                                                |
+| File                      | What it checks                                                                                                                                                                                                     |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `tests/app.test.tsx`      | The app in a simulated browser: the welcome screen, both routes played with the keyboard, the puzzle, placing, quick actions, editing, growing a conversation, Escape, undo, a new story, saving, the sound button |
+| `tests/story.test.ts`     | The demo story, proximity and conditions, both routes to both endings, locked answers, collectibles, the story check                                                                                               |
+| `tests/edit.test.ts`      | Adding, copying, and deleting objects without broken links, editing conversations, field cleanup, undo history                                                                                                     |
+| `tests/storage.test.ts`   | Saving and loading, an unreadable or full store, story files, the example files, rejected and cleaned imports                                                                                                      |
+| `tests/island.test.ts`    | Walking to every demo object, water and sky out of reach, the bridge, and finite geometry for every model                                                                                                          |
+| `tests/sound.test.ts`     | The chime for each story moment, the saved sound choice, and the soundscape: silent until started, a browser that holds sound back, birds by day and crickets by night, stopping and closing                       |
+| `tests/workspace.test.ts` | The workspace reducer: selection, one panel at a time, placing and moving, a new playthrough, the journal, time of day                                                                                             |
+| `tests/copy.test.ts`      | App text and this README use plain hyphens, never en or em dashes                                                                                                                                                  |
 
 `npm run check` runs the type check, ESLint, Prettier, and the tests together. The built app was also played through in Chrome at 390 px and 1440 px, by day and by night, and checked with `html-validate` and Lighthouse (desktop: 100 in all four categories; mobile: 93 in Performance and 100 in the rest).
 
@@ -150,7 +153,7 @@ npm test
 - **React 19** and **React Router 8** (hash routing), with **TypeScript 6.0 (strict)** and **Vite 8**
 - **Three.js:** WebGL 2 rendering with shadows, with an SVG renderer as a fallback
 - **vite-plugin-pwa (Workbox):** manifest, precached app, update prompt
-- **Web APIs:** `localStorage`, native `<dialog>`, `ResizeObserver`, `structuredClone`, File and Blob for import and export
+- **Web APIs:** the Web Audio API, `localStorage`, native `<dialog>`, `ResizeObserver`, `structuredClone`, File and Blob for import and export
 - **Lucide:** icons, imported one by one
 - **DM Sans** and **DM Serif Display:** self-hosted with Fontsource
 - **Vitest** with **happy-dom**, **Testing Library**, and **user-event** for the app tests
@@ -175,6 +178,7 @@ storyloom/
 │   ├── components/       # header, bottom bar, world controls, messages, dialogs
 │   ├── story/            # story model, play rules, edits, check, import, storage, demo story
 │   ├── island/           # island layout and pathfinding
+│   ├── sound/            # the soundscape, story cues, and the saved sound choice
 │   ├── world/            # the Three.js engine, split by responsibility
 │   └── styles/           # tokens, base, layout, play, create, dialogs, responsive
 ├── public/               # logo, icons, island picture, sitemap, social preview
@@ -259,7 +263,7 @@ Every push and pull request runs [`ci.yml`](.github/workflows/ci.yml): `npm run 
 
 ## 🙏 Credits & License
 
-- **Artwork:** The logo, app icons, and every 3D model are my own, built from Three.js primitives in code.
+- **Artwork & sound:** The logo, app icons, every 3D model, and every sound are my own, built in code from Three.js primitives and Web Audio oscillators.
 - **Fonts, icons & libraries:** DM Sans and DM Serif Display (OFL 1.1, self-hosted with [Fontsource](https://fontsource.org/)), Lucide (ISC), Three.js (MIT), React and React Router (MIT).
 - **License:** My own code is released under the [MIT License](LICENSE). Third-party assets above keep their own terms.
 

@@ -6,7 +6,8 @@
  *
  * The welcome screen shows a picture of the island; the live 3D world and Three.js load only when
  * the visitor heads to Play or Create, so the first page is light and fast. Once loaded, the world
- * stays, so switching screens is instant.
+ * stays, so switching screens is instant. The island's sound, when the player turns it on, plays
+ * from here too, following the light and the story.
  */
 
 import { lazy, Suspense, useMemo, useState } from "react";
@@ -17,6 +18,7 @@ import { OfflineStatus } from "../components/OfflineStatus";
 import { StudioDialogs } from "../components/StudioDialogs";
 import { Toast } from "../components/Toast";
 import { WorldError } from "../components/WorldError";
+import { useSoundscape } from "../sound/use-soundscape";
 import type { WorldEvents, WorldState } from "../world/engine";
 import { useStudio } from "./StudioProvider";
 import { useMode } from "./use-mode";
@@ -35,6 +37,7 @@ export function Studio() {
   const [started, setStarted] = useState(mode !== "welcome");
   if (mode !== "welcome" && !started) setStarted(true);
   const loading = started && !workspace.worldReady && !workspace.worldError;
+  useSoundscape({ on: workspace.sound, night, session });
 
   const worldState = useMemo<WorldState>(
     () => ({

@@ -18,6 +18,7 @@ import {
   type ReactNode,
   type RefObject,
 } from "react";
+import { loadSoundPreference } from "../sound/preference";
 import { addEntity, patchEntity } from "../story/edit";
 import { readStoryFile } from "../story/files";
 import {
@@ -102,7 +103,10 @@ export function StudioProvider({
     undefined,
     // A saved story that could not be read is explained in the first message
     () => ({
-      ...initialWorkspace(matches("(prefers-reduced-motion: reduce)")),
+      ...initialWorkspace(
+        matches("(prefers-reduced-motion: reduce)"),
+        loadSoundPreference(),
+      ),
       toast: storyState.loadError,
     }),
   );

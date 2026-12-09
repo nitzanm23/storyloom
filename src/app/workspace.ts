@@ -3,7 +3,7 @@
  *
  * Everything about the screen that is not the story or the playthrough: which object is selected,
  * what is being placed or moved, which creating panel is open, whether the journal is open, which
- * dialog is open, the current message, day or night, and motion preferences. A reducer keeps every
+ * dialog is open, the current message, day or night, sound, and motion preferences. A reducer keeps every
  * change in one place and easy to test.
  */
 
@@ -26,6 +26,8 @@ export interface Workspace {
   toast: string;
   /** The time of day the player chose, remembered for the theme it was chosen under. */
   night: { theme: Theme; value: number } | null;
+  /** Whether the island's sound is on (off until the player turns it on). */
+  sound: boolean;
   reducedMotion: boolean;
   /** Changes on every new playthrough. */
   run: number;
@@ -44,14 +46,18 @@ export type WorkspaceAction =
   | { type: "dialog"; dialog: DialogKind | null }
   | { type: "toast"; text: string }
   | { type: "night"; theme: Theme; value: number }
+  | { type: "sound"; on: boolean }
   | { type: "reducedMotion"; value: boolean }
   | { type: "newRun" }
   | { type: "storyReplaced" }
   | { type: "worldReady" }
   | { type: "worldError"; message: string };
 
-/** The workspace on load, respecting the system's reduced motion setting. */
-export function initialWorkspace(reducedMotion = false): Workspace {
+/** The workspace on load, respecting the system's reduced motion setting and the saved sound choice. */
+export function initialWorkspace(
+  reducedMotion = false,
+  sound = false,
+): Workspace {
   return {
     selected: null,
     placing: null,
@@ -61,6 +67,7 @@ export function initialWorkspace(reducedMotion = false): Workspace {
     dialog: null,
     toast: "",
     night: null,
+    sound,
     reducedMotion,
     run: 0,
     worldReady: false,
@@ -112,6 +119,8 @@ export function workspaceReducer(
       return { ...state, toast: action.text };
     case "night":
       return { ...state, night: { theme: action.theme, value: action.value } };
+    case "sound":
+      return { ...state, sound: action.on };
     case "reducedMotion":
       return { ...state, reducedMotion: action.value };
     case "newRun":

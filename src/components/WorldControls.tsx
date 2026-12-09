@@ -1,13 +1,16 @@
 /**
  * StoryLoom: world controls.
  *
- * Day or night, and back to the starting view, beside the field guide in the header. Each story
- * opens in its own light; the player's choice lasts until the story's light changes.
+ * Day or night, sound on or off, and back to the starting view, beside the field guide in the
+ * header. Each story opens in its own light; the player's choice lasts until the story's light
+ * changes. The sound choice is remembered between visits.
  */
 
-import { Maximize, Moon, Sun } from "lucide-react";
+import { Maximize, Moon, Sun, Volume2, VolumeOff } from "lucide-react";
 import { useStudio } from "../app/StudioProvider";
 import { nightFor } from "../app/workspace";
+import { saveSoundPreference } from "../sound/preference";
+import { soundSupported } from "../sound/use-soundscape";
 
 export function WorldControls() {
   const { story, world, workspace, dispatch } = useStudio();
@@ -29,6 +32,25 @@ export function WorldControls() {
           <Moon size={18} aria-hidden="true" />
         )}
       </button>
+      {soundSupported() && (
+        <button
+          type="button"
+          className="round-button"
+          aria-label="Sound"
+          aria-pressed={workspace.sound}
+          title={workspace.sound ? "Turn the sound off" : "Turn the sound on"}
+          onClick={() => {
+            dispatch({ type: "sound", on: !workspace.sound });
+            saveSoundPreference(!workspace.sound);
+          }}
+        >
+          {workspace.sound ? (
+            <Volume2 size={18} aria-hidden="true" />
+          ) : (
+            <VolumeOff size={18} aria-hidden="true" />
+          )}
+        </button>
+      )}
       <button
         type="button"
         className="round-button"

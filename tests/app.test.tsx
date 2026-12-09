@@ -4,7 +4,8 @@
  *
  * The real app in a simulated browser (happy-dom), with a stand-in for the 3D world: the welcome
  * screen, playing the demo to an ending with the keyboard, the sigil puzzle, placing and editing
- * objects in the workshop, its story check, undo, starting a new story, and saving between visits.
+ * objects in the workshop, its story check, undo, starting a new story, saving between visits, and
+ * the sound button.
  */
 
 import assert from "node:assert/strict";
@@ -14,9 +15,11 @@ import { useEffect, useImperativeHandle, type Ref } from "react";
 import { beforeEach, test, vi } from "vitest";
 
 import { App } from "../src/app/App.tsx";
+import { SOUND_KEY } from "../src/sound/preference.ts";
 import { createLocalRepository, STORY_KEY } from "../src/story/repository.ts";
 import type { WorldEvents, WorldState } from "../src/world/engine.ts";
 import type { WorldHandle } from "../src/world/WorldCanvas.tsx";
+import { FakeAudioContext } from "./fake-audio.ts";
 
 // --- Stand-ins ---
 // The 3D world: visiting an object walks the player straight to it, and buttons stand in for
@@ -325,4 +328,30 @@ test("an unreadable saved story opens the demo, explains why, and is not overwri
   await user.type(title, "!");
   await user.tab();
   assert.equal(localStorage.getItem(STORY_KEY), "{broken");
+});
+
+// --- Sound ---
+test("the sound starts off, turns on and off from the header, and is remembered", async () => {
+  vi.stubGlobal("AudioContext", FakeAudioContext);
+  try {
+    const user = await visit("#/play");
+    const sound = screen.getByRole("button", { name: "Sound" });
+    assert.equal(sound.getAttribute("aria-pressed"), "false");
+
+    await user.click(sound);
+    assert.equal(sound.getAttribute("aria-pressed"), "true");
+    assert.equal(localStorage.getItem(SOUND_KEY), '{"on":true}');
+    await waitFor(() => assert.equal(FakeAudioContext.last.state, "running"));
+
+    await user.click(sound);
+    assert.equal(sound.getAttribute("aria-pressed"), "false");
+    assert.equal(localStorage.getItem(SOUND_KEY), '{"on":false}');
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});
+
+test("without Web Audio there is no sound button", async () => {
+  await visit("#/play");
+  assert.equal(screen.queryByRole("button", { name: "Sound" }), null);
 });
