@@ -64,14 +64,6 @@ vi.mock("virtual:pwa-register/react", () => ({
 beforeEach(() => {
   localStorage.clear();
   location.hash = "";
-  // happy-dom has no showModal; open the dialog the way a browser would
-  HTMLDialogElement.prototype.showModal = function () {
-    this.setAttribute("open", "");
-  };
-  HTMLDialogElement.prototype.close = function () {
-    this.removeAttribute("open");
-    this.dispatchEvent(new Event("close"));
-  };
 });
 
 /** Opens the app, as a new visit would. */
