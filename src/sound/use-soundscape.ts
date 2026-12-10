@@ -44,7 +44,7 @@ export function useSoundscape({ on, night, session }: Options): void {
     };
     void sound.start().then((started) => started || waitForGesture());
 
-    // A hidden tab plays nothing; coming back picks the sound up again
+    // A hidden tab plays nothing. Coming back picks the sound up again
     const visibility = () =>
       document.hidden ? sound.stop() : void sound.start();
     document.addEventListener("visibilitychange", visibility);

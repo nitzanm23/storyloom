@@ -82,7 +82,7 @@ export function workspaceReducer(
 ): Workspace {
   switch (action.type) {
     case "select":
-      // Choosing an object on the island shows its quick actions; an open editor follows it
+      // Choosing an object on the island shows its quick actions. An open editor follows it
       return {
         ...state,
         selected: action.id,

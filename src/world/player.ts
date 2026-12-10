@@ -87,7 +87,7 @@ export function createPlayer(scene: T.Scene, spawn: Point): Player {
     pos.set(p.x, GROUND, p.z);
   }
 
-  /** Moves by the held keys; the player stops at the island's edge and at obstacles. */
+  /** Moves by the held keys. The player stops at the island's edge and at obstacles. */
   function stepByKeys(dt: number, keys: Set<string>): boolean {
     move.set(0, 0, 0);
     for (const key of keys) {

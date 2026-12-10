@@ -62,7 +62,7 @@ export default function WorldCanvas({ state, events, onReady, ref }: Props) {
       latest.current.onReady();
     } catch {
       forward.onError(
-        "The island could not be drawn. Reload to try again; your saved story is safe.",
+        "The island could not be drawn. Reload to try again. Your saved story is safe.",
       );
     }
     return () => {

@@ -147,7 +147,7 @@ export function enterSigils(s: Session, attempt: string): Session {
   return { ...s, attempt: attempt.slice(0, 8), message: "" };
 }
 
-/** Tries the entered sequence. Right, and the puzzle closes and sets its flag; wrong, and it clears. */
+/** Tries the entered sequence. Right, and the puzzle closes and sets its flag. Wrong, and it clears. */
 export function solvePuzzle(story: Story, s: Session): Session {
   const e = findEntity(story, s.active);
   if (

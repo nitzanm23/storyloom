@@ -56,7 +56,7 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ["**/*.{js,css,html,svg,png,woff2,ico}"],
-        // Only the Latin font files are needed offline; other scripts fall back to system fonts
+        // Only the Latin font files are needed offline. Other scripts fall back to system fonts
         globIgnores: [
           "**/*-{cyrillic,cyrillic-ext,greek,latin-ext,vietnamese}-*.woff2",
         ],
@@ -71,10 +71,10 @@ export default defineConfig({
   build: {
     target: "es2022",
     sourcemap: false,
-    // Three.js alone is about 600 kB; it loads lazily with the 3D world, after the page appears
+    // Three.js alone is about 600 kB. It loads lazily with the 3D world, after the page appears
     chunkSizeWarningLimit: 700,
   },
-  // Vitest reads this file too; component tests opt into a simulated browser per file
+  // Vitest reads this file too. Component tests opt into a simulated browser per file
   test: {
     include: ["tests/**/*.test.{ts,tsx}"],
     environment: "node",

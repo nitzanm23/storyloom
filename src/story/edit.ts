@@ -48,7 +48,7 @@ export function patchEntity(
 
 /**
  * Changes what an object does. An object that becomes a conversation gets an opening node if it has
- * none; its other fields are kept, so switching back restores them.
+ * none. Its other fields are kept, so switching back restores them.
  */
 export function setBehavior(
   story: Story,
@@ -151,7 +151,7 @@ export const patchNode = (
   changes: Partial<DialogueNode>,
 ) => nodes.map((n) => (n.id === id ? { ...n, ...changes } : n));
 
-/** Removes a node; every choice that led to it now ends the conversation instead. */
+/** Removes a node. Every choice that led to it now ends the conversation instead. */
 export function removeNode(nodes: DialogueNode[], id: string): DialogueNode[] {
   return nodes
     .filter((n) => n.id !== id)

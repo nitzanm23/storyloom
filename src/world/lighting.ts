@@ -2,7 +2,7 @@
  * StoryLoom: light and sky.
  *
  * The lights over the island and the sky color behind it, blended between day and night. The
- * time-of-day slider sets a target from 0 (day) to 1 (night); the light eases toward it each frame.
+ * time-of-day slider sets a target from 0 (day) to 1 (night). The light eases toward it each frame.
  */
 
 import * as T from "three";

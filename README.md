@@ -40,15 +40,15 @@
 
 It opens with a complete demo story, _The Lanternkeeper's Promise_, which has two routes and two endings. Everything you build is checked for broken links before you can play it, saved in your browser, and can be exported as a file and imported again.
 
-> **Scope:** A frontend demo with no server. The story you are working on is saved in your own browser (`localStorage`); stories move between browsers as `.storyloom.json` files. The island itself is the shared stage of every story; what you place on it is yours.
+> **Scope:** A frontend demo with no server. The story you are working on is saved in your own browser (`localStorage`), and stories move between browsers as `.storyloom.json` files. The island itself is the shared stage of every story. What you place on it is yours.
 
 ---
 
 ## 🎮 How to Play
 
-1. Press **Play** on the welcome screen. The island loads while you read; the moon button switches between day and night.
+1. Press **Play** on the welcome screen. The island loads while you read. The moon button switches between day and night.
 2. Click the ground to walk, drag to look around, and scroll to zoom. You can also walk with **W A S D** or the arrow keys.
-3. Click a character or an object (or its name tag) to walk to it. The **Journal** holds your goal, your satchel, and **Places & people**: every place, with what it still needs, one tap away. On wide screens it stands beside the island; on phones and upright tablets it is a short card under the island, with the places in one row.
+3. Click a character or an object (or its name tag) to walk to it. The **Journal** holds your goal, your satchel, and **Places & people**: every place, with what it still needs, one tap away. On wide screens it stands beside the island. On phones and upright tablets it is a short card under the island, with the places in one row.
 4. In a conversation, pick an answer with the mouse or the number keys **1** to **4**. Some answers need an item from your satchel or something you did earlier.
 5. A sigil puzzle takes the symbols in the right order: click them or press **1** to **4**, **Backspace** to remove the last one, and **Enter** to try. The clue is somewhere in the story.
 6. Reach an ending, then **Try another path** to play the other route.
@@ -59,7 +59,7 @@ The island stays in front of you the whole time. A toolbar at the bottom opens o
 
 1. Switch to **Create** and press **Add**. A short tray shows everything you can place and suggests what to add next.
 2. Choose an object, then click (or tap) the island where it should stand. The tray steps aside while you choose the spot.
-3. A story piece opens ready to write: its name, **what it does** (talks, is collected, is a puzzle, is an ending, or is scenery), and its words. Characters get a conversation of up to 12 parts, each with up to four answers; choosing **Go to a new part** for an answer adds the next part and links it in one step.
+3. A story piece opens ready to write: its name, **what it does** (talks, is collected, is a puzzle, is an ending, or is scenery), and its words. Characters get a conversation of up to 12 parts, each with up to four answers. Choosing **Go to a new part** for an answer adds the next part and links it in one step.
 4. Connect the threads under **Conditions and rewards**: a gate can wait for an item, and a puzzle can remember a moment (such as `lantern_lit`) that the gate waits for.
 5. Click any object on the island for its quick actions: **Edit**, move, copy, or delete. **Objects** lists everything on the island.
 6. **Story** shows whether the story is ready to play and what to fix, holds its title and goal, and exports, imports, and starts stories. **Undo** and **Redo** cover every edit.
@@ -71,9 +71,9 @@ The island stays in front of you the whole time. A toolbar at the bottom opens o
 - **A living 3D island:** A low-poly floating island with a cottage, a pond, a stream and waterfall, a bridge to a small islet, drifting clouds, birds, and fireflies and stars that brighten as night falls. One button turns day into a starry night.
 - **An island you can hear:** Turn the sound on and the island answers: a soft chord and the wind, birds by day and crickets by night, crossfading as the light changes, and a short chime for each story moment (meeting someone, collecting an item, solving a puzzle, reaching an ending). It stays off until you ask for it, goes quiet in a hidden tab, and remembers your choice.
 - **Real walking:** Click-to-walk with A\* pathfinding around trees, rocks, and water, plus keyboard movement with collision. The player only interacts with what they have walked up to.
-- **Branching stories:** Conversations with up to 12 parts and four answers each; collectibles, story flags, sigil puzzles of 2 to 8 symbols, and any number of endings.
+- **Branching stories:** Conversations with up to 12 parts and four answers each. Collectibles, story flags, sigil puzzles of 2 to 8 symbols, and any number of endings.
 - **Building made simple:** A toolbar opens one thing at a time: the add tray, the objects, an object's editor, or the story. Clicking an object on the island offers its quick actions, new story pieces open ready to write, and the rarer settings are folded away. Undo and redo cover up to 60 steps.
-- **One design for every screen, from 320 px up:** On phones the journal is a short card under the island, the toolbar and tray sit at the bottom, and editors and story moments rise as sheets; nothing covers the island while you place things. The camera widens its view on narrow screens so the whole island always fits, story moments center beside the journal on wide screens, and phones held sideways keep the desktop layout in a shorter frame.
+- **One design for every screen, from 320 px up:** On phones the journal is a short card under the island, the toolbar and tray sit at the bottom, and editors and story moments rise as sheets. Nothing covers the island while you place things. The camera widens its view on narrow screens so the whole island always fits, story moments center beside the journal on wide screens, and phones held sideways keep the desktop layout in a shorter frame.
 - **Story check:** Missing endings, links to deleted objects or parts, flags nothing sets, and puzzles without a valid code are listed before a playtest. A story with errors cannot be played until they are fixed.
 - **Import and export:** Stories travel as `.storyloom.json` files. Imports are checked field by field, and anything unexpected is rejected or dropped.
 - **Keyboard and screen readers:** Every action works from the keyboard, object name tags are real buttons, panels move focus to their title and close with Escape (keeping what was typed), and dialogs use the native `<dialog>`.
@@ -85,9 +85,9 @@ The island stays in front of you the whole time. A toolbar at the bottom opens o
 ## 🧠 Technical Highlights
 
 - **A pure story engine:** The rules of play (`story/runtime.ts`) are pure functions from a story and a session to a new session. Playing never changes the story, and every rule is tested without a browser.
-- **React outside, Three.js inside:** React owns the screens and the state; the 3D world is a separate engine (`world/engine.ts`) with a small API (`update`, `visit`, `resetCamera`, `dispose`) and events back to React. The engine is split into modules for the renderer, camera, lighting, landscape, ambience, player, story objects, labels, and input.
+- **React outside, Three.js inside:** React owns the screens and the state. The 3D world is a separate engine (`world/engine.ts`) with a small API (`update`, `visit`, `resetCamera`, `dispose`) and events back to React. The engine is split into modules for the renderer, camera, lighting, landscape, ambience, player, story objects, labels, and input.
 - **3D only when it is needed:** The welcome screen shows a picture of the island (a 17 KB WebP). Three.js and the live world load when the visitor heads to Play or Create, and pointing at those buttons starts the download early. The first page scores 100 for performance in Lighthouse on desktop and 93 on mobile, and the build check fails if Three.js ever ends up in the entry script.
-- **Sound made in code:** `sound/soundscape.ts` builds every sound with the Web Audio API (oscillators, filtered noise, gentle compression) instead of playing audio files, so nothing extra downloads, nothing needs a license, and the sound follows the world. Which chime a moment gets is a pure function of the playthrough (`sound/cues.ts`), tested on its own; the engine is tested against a stand-in `AudioContext`.
+- **Sound made in code:** `sound/soundscape.ts` builds every sound with the Web Audio API (oscillators, filtered noise, gentle compression) instead of playing audio files, so nothing extra downloads, nothing needs a license, and the sound follows the world. Which chime a moment gets is a pure function of the playthrough (`sound/cues.ts`), tested on its own, and the engine is tested against a stand-in `AudioContext`.
 - **Files stay files offline:** The service worker answers page addresses with the app, but never addresses that end in a file name, so `sitemap.xml` always comes from the server.
 - **One place for each rule:** A workspace reducer holds the screen state, a `StudioProvider` context exposes the actions, and every edit is a pure function in `story/edit.ts` that cleans up its own references (deleting an item clears every condition that used it).
 - **Undo that matches how people type:** Text fields keep a draft and commit on blur, so a sentence is one undo step, not one per letter. Edits that change nothing are not recorded.
@@ -127,7 +127,7 @@ flowchart LR
 
 ## 🧪 Testing
 
-The project has **67 tests** written with [Vitest](https://vitest.dev/). Most suites run in Node against the pure story and island code; the app tests render the real React app in a simulated browser ([happy-dom](https://github.com/capricorn86/happy-dom), chosen over jsdom because it implements the native `<dialog>` methods `showModal()` and `close()` that the app's dialogs use) with [Testing Library](https://testing-library.com/), with a stand-in for the 3D world, and use it like a player:
+The project has **67 tests** written with [Vitest](https://vitest.dev/). Most suites run in Node against the pure story and island code. The app tests render the real React app in a simulated browser ([happy-dom](https://github.com/capricorn86/happy-dom), chosen over jsdom because it implements the native `<dialog>` methods `showModal()` and `close()` that the app's dialogs use) with [Testing Library](https://testing-library.com/), with a stand-in for the 3D world, and use it like a player:
 
 ```bash
 npm test
@@ -144,7 +144,7 @@ npm test
 | `tests/workspace.test.ts` | The workspace reducer: selection, one panel at a time, placing and moving, a new playthrough, the journal, time of day                                                                                             |
 | `tests/copy.test.ts`      | App text and this README use plain hyphens, never en or em dashes                                                                                                                                                  |
 
-`npm run check` runs the type check, ESLint, Prettier, and the tests together. The built app was also played through in Chrome at 390 px and 1440 px, by day and by night, and checked with `html-validate` and Lighthouse (desktop: 100 in all four categories; mobile: 93 in Performance and 100 in the rest).
+`npm run check` runs the type check, ESLint, Prettier, and the tests together. The built app was also played through in Chrome at 390 px and 1440 px, by day and by night, and checked with `html-validate` and Lighthouse (100 in all four categories on desktop, and on mobile 93 in Performance and 100 in the rest).
 
 ---
 

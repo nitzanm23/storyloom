@@ -124,7 +124,7 @@ function NewStoryForm() {
       <h2 id="dialog-title">A story starts with you.</h2>
       <p>
         Begin with an empty island. Add your characters, write their choices,
-        and decide how the adventure ends. This replaces the open story; Undo
+        and decide how the adventure ends. This replaces the open story. Undo
         brings it back, and Export keeps a copy.
       </p>
       <label className="field">
@@ -165,7 +165,7 @@ function LoadDemo({ close }: { close(): void }) {
       <h2 id="dialog-title">Revisit the lanternkeeper?</h2>
       <p>
         Load a complete example with branching dialogue, two endings, and a
-        sigil puzzle. It replaces the open story; Undo brings it back, and
+        sigil puzzle. It replaces the open story. Undo brings it back, and
         Export keeps a copy first.
       </p>
       <div className="modal-actions">

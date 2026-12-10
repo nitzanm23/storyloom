@@ -4,7 +4,7 @@
  * The frame every screen shares: the 3D world behind everything, the header, the footer, messages,
  * and dialogs. The current route fills the middle.
  *
- * The welcome screen shows a picture of the island; the live 3D world and Three.js load only when
+ * The welcome screen shows a picture of the island. The live 3D world and Three.js load only when
  * the visitor heads to Play or Create, so the first page is light and fast. Once loaded, the world
  * stays, so switching screens is instant. The island's sound, when the player turns it on, plays
  * from here too, following the light and the story.

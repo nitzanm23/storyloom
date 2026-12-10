@@ -3,8 +3,8 @@
  *
  * The island's sound, made in the browser with the Web Audio API rather than played from files:
  * nothing to download, nothing to license, and every part follows the world. A soft chord and the
- * wind play throughout; birds call by day and crickets by night, crossfading as the light changes;
- * and each story moment rings its own short chime. Calls and chimes are placed at random in the
+ * wind play throughout. Birds call by day and crickets by night, crossfading as the light changes.
+ * And each story moment rings its own short chime. Calls and chimes are placed at random in the
  * stereo field so the island sounds wide.
  *
  * The audio context is created on start(), which the app calls after the player turns the sound
@@ -18,7 +18,7 @@ export interface Soundscape {
   start(): Promise<boolean>;
   /** Fades the sound out and suspends it. */
   stop(): void;
-  /** 0 is day, 1 is night; birds, crickets, and the chord follow it. */
+  /** 0 is day, 1 is night. Birds, crickets, and the chord follow it. */
   setNight(night: number): void;
   /** Rings the chime for a story moment (only while the sound is on). */
   cue(cue: Cue): void;

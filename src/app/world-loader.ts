@@ -9,7 +9,7 @@ let loading: ReturnType<typeof load> | null = null;
 
 const load = () => import("../world/WorldCanvas");
 
-/** Loads the world code once; later calls return the same download. */
+/** Loads the world code once. Later calls return the same download. */
 export function loadWorld() {
   loading ??= load();
   return loading;

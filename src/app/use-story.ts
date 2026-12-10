@@ -41,7 +41,7 @@ export function useStory(repository: StoryRepository): StoryState {
     return { history: startHistory(loaded.story), error: loaded.error };
   });
   const [history, setHistory] = useState(initial.history);
-  // A story read from storage is already saved; the demo on a first visit has nothing to lose yet
+  // A story read from storage is already saved. The demo on a first visit has nothing to lose yet
   const [saved, setSaved] = useState(!initial.error);
   const [loadError, setLoadError] = useState(initial.error);
   // Read by the callbacks below, so each one always works from the newest version

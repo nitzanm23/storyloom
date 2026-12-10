@@ -13,7 +13,7 @@ import { makeDecoration, mesh } from "./models";
 export interface StoryObjects {
   /** Redraws the objects if anything that affects how they look has changed. */
   sync(entities: Entity[]): boolean;
-  /** Hides collected items while playing; in Create mode everything stays visible. */
+  /** Hides collected items while playing. In Create mode everything stays visible. */
   setVisibility(creating: boolean, collected: string[]): void;
   /** Shows the selection ring under `entity`, or hides it. */
   select(entity: Entity | undefined): void;

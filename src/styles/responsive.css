@@ -72,7 +72,7 @@
     gap: 8px;
   }
 
-  /* The name stays readable to screen readers; the mark alone shows */
+  /* The name stays readable to screen readers. The mark alone shows */
   .brand-name {
     position: absolute;
     width: 1px;
@@ -118,7 +118,7 @@
     display: none;
   }
 
-  /* Name tags crowd a small screen; the journal lists the same places as larger buttons */
+  /* Name tags crowd a small screen. The journal lists the same places as larger buttons */
   .world-label {
     display: none;
   }

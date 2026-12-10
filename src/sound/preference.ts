@@ -2,7 +2,7 @@
  * StoryLoom: sound preference.
  *
  * Whether the player turned the sound on, remembered between visits under storyloom:sound:v1.
- * Sound is off until the player asks for it; anything unreadable counts as off.
+ * Sound is off until the player asks for it. Anything unreadable counts as off.
  */
 
 /** localStorage key for the sound preference. */
@@ -32,7 +32,7 @@ export function loadSoundPreference(store = storage()): boolean {
   }
 }
 
-/** Remembers the choice; a full or blocked storage only means it is not remembered. */
+/** Remembers the choice. A full or blocked storage only means it is not remembered. */
 export function saveSoundPreference(on: boolean, store = storage()): void {
   try {
     store?.setItem(SOUND_KEY, JSON.stringify({ on }));

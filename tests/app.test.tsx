@@ -74,7 +74,7 @@ async function visit(hash = "") {
   location.hash = hash;
   const user = userEvent.setup();
   render(<App repository={createLocalRepository(localStorage)} />);
-  // The 3D world starts with Play or Create; the welcome screen shows a picture
+  // The 3D world starts with Play or Create. The welcome screen shows a picture
   if (hash) await screen.findByTestId("world");
   else await screen.findByRole("heading", { level: 1 });
   return user;

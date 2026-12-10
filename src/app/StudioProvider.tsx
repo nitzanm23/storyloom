@@ -161,7 +161,7 @@ export function StudioProvider({
         dispatch({ type: "placed" });
         // A hint about an earlier missed spot no longer applies
         dispatch({ type: "toast", text: "" });
-        // A story piece opens ready to write; scenery just stays selected
+        // A story piece opens ready to write. Scenery just stays selected
         if (added.entity.behavior === "scenery")
           dispatch({ type: "select", id: added.entity.id });
         else dispatch({ type: "edit", id: added.entity.id });

@@ -4,7 +4,7 @@
  * A perspective camera that orbits the island. The player can drag to look around and scroll to zoom
  * within limits that keep the island in view. The field of view widens on narrow screens so the whole
  * island and its islet always fit across. On wide screens the view shifts right to leave room for the
- * journal on the left; on upright screens it shifts up to leave room for the cards below.
+ * journal on the left. On upright screens it shifts up to leave room for the cards below.
  */
 
 import * as T from "three";
@@ -54,7 +54,7 @@ export function createCamera(
     const { width, height } = host.getBoundingClientRect();
     renderer.setSize(width, height);
     camera.aspect = width / Math.max(1, height);
-    // About 40 degrees across fits the island and the islet; never narrower than 36 degrees tall
+    // About 40 degrees across fits the island and the islet. Never narrower than 36 degrees tall
     const across = Math.tan(T.MathUtils.degToRad(20));
     camera.fov = Math.min(
       80,

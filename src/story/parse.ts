@@ -4,7 +4,7 @@
  * Turns unknown data, from an imported file or saved progress, into a Story the app can trust. Every
  * field is checked for its type, length, and range, every id for its format, and every position for
  * solid ground. Anything else in the file is dropped, so the app only ever holds the declared model.
- * Story text is only ever shown as text; nothing in a file is run as code.
+ * Story text is only ever shown as text. Nothing in a file is run as code.
  */
 
 import { BOUNDS, walkable } from "../island/layout";

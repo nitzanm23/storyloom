@@ -4,7 +4,7 @@
  * The story's title and goal, the satchel of collected items, and Places & people: every object the
  * player can visit, with a hint about what it needs. Choosing a place walks the player there, so the
  * whole story can be played without clicking on the 3D view at all. It sits beside the island on wide
- * screens; under 1000 px it becomes a short card under the island, with the places in one row, so
+ * screens. Under 1000 px it becomes a short card under the island, with the places in one row, so
  * the island stays in view.
  */
 

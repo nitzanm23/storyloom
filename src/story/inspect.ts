@@ -3,7 +3,7 @@
  *
  * Finds the problems that would stop a story from being played or finished: missing endings, links to
  * objects or flags that do not exist, puzzles without a valid code, and dialogue that can never be
- * reached. Errors block a playtest; warnings only advise.
+ * reached. Errors block a playtest. Warnings only advise.
  */
 
 import { SIGIL_CODE, type Entity, type Story } from "./model";

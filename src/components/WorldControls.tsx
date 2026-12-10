@@ -2,7 +2,7 @@
  * StoryLoom: world controls.
  *
  * Day or night, sound on or off, and back to the starting view, beside the field guide in the
- * header. Each story opens in its own light; the player's choice lasts until the story's light
+ * header. Each story opens in its own light. The player's choice lasts until the story's light
  * changes. The sound choice is remembered between visits.
  */
 

@@ -26,7 +26,7 @@ export function PlacingBanner() {
   }, [placing, dispatch]);
 
   if (!placing) return null;
-  // Touch screens tap; everything else clicks
+  // Touch screens tap. Everything else clicks
   const tap =
     typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches
       ? "Tap"

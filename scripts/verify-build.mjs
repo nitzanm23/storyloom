@@ -55,7 +55,7 @@ assert.ok(
 );
 
 // --- Service worker ---
-// The app shell answers page addresses only; sitemap.xml and other files must come from the server
+// The app shell answers page addresses only. Files like sitemap.xml must come from the server
 assert.ok(
   readFileSync("dist/sw.js", "utf8").includes("denylist"),
   "The service worker would answer sitemap.xml with the app shell",
@@ -68,11 +68,11 @@ const entry = html.match(/src="[^"]*\/assets\/(index-[^"]+\.js)"/)?.[1];
 assert.ok(entry, "index.html lost its entry script");
 assert.ok(
   !readFileSync(`dist/assets/${entry}`, "utf8").includes("WebGLRenderer"),
-  "Three.js is bundled into the entry script; the world should load lazily",
+  "Three.js is bundled into the entry script. The world should load lazily",
 );
 
 // --- Fonts ---
-// DM Sans and DM Serif Display are bundled from Fontsource; without them the app falls back to
+// DM Sans and DM Serif Display are bundled from Fontsource. Without them the app falls back to
 // system fonts
 for (const font of ["dm-sans-latin-", "dm-serif-display-latin-"])
   assert.ok(

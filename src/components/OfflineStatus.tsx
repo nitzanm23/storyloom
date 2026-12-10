@@ -33,7 +33,7 @@ export function OfflineStatus() {
     <div className="update-card" role="status">
       <p>
         {needRefresh
-          ? "A new version of StoryLoom is ready. Updating restarts the current playthrough; your story stays saved."
+          ? "A new version of StoryLoom is ready. Updating restarts the current playthrough. Your story stays saved."
           : "StoryLoom is ready to use offline."}
       </p>
       <div>

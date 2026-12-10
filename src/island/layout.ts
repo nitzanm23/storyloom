@@ -3,7 +3,7 @@
  *
  * The fixed landscape every story is told on, as plain numbers: the main island, the small islet and
  * the bridge between them, the pond and trees the player walks around, and the path finder that
- * plans a walk around them. The 3D world draws this layout; the story checks use it to keep objects
+ * plans a walk around them. The 3D world draws this layout. The story checks use it to keep objects
  * on solid ground. Nothing here depends on Three.js.
  */
 
@@ -66,7 +66,7 @@ export const distance = (a: Point, b: Point) =>
 // --- Walkable ground ---
 /**
  * Whether a point is open ground: on the main island (or, with `bridge`, also on the bridge and the
- * islet) and clear of every obstacle. New objects can only be placed on the main island; the player
+ * islet) and clear of every obstacle. New objects can only be placed on the main island. The player
  * and stored stories may also use the bridge and the islet.
  */
 export function walkable(p: Point, bridge = false): boolean {
@@ -100,7 +100,7 @@ const DIRECTIONS = [
 
 /**
  * A walk from `start` to `goal` around every obstacle, as a list of points to pass through, ending at
- * `goal`. Uses A* on a grid of 0.35-unit cells; a diagonal step is allowed only when both straight
+ * `goal`. Uses A* on a grid of 0.35-unit cells. A diagonal step is allowed only when both straight
  * steps beside it are open, so a walk never cuts a corner of the pond. Returns [] when the goal is
  * not walkable or cannot be reached.
  */
