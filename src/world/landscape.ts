@@ -3,7 +3,8 @@
  *
  * The fixed island every story shares: the floating main island and its rocks, the islet and the
  * bridge to it, the paths, the pond with its ripples, the stream and waterfall, trees, flowers,
- * stones, and lanterns. Positions come from island/layout.ts, the same numbers the path finder uses.
+ * stones, and lanterns. Positions come from island/layout.ts, the same numbers the path finder
+ * uses.
  */
 
 import * as T from "three";

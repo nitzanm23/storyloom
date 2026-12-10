@@ -1,8 +1,8 @@
 /**
  * StoryLoom: error boundary.
  *
- * Catches an unexpected error anywhere in the app and shows a calm recovery screen instead of a blank
- * page. The story is saved in the browser, so reloading brings it back.
+ * Catches an unexpected error anywhere in the app and shows a calm recovery screen instead of a
+ * blank page. The story is saved in the browser, so reloading brings it back.
  */
 
 import { Component, type ErrorInfo, type ReactNode } from "react";

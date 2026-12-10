@@ -1,9 +1,9 @@
 /**
  * StoryLoom: story check.
  *
- * Finds the problems that would stop a story from being played or finished: missing endings, links to
- * objects or flags that do not exist, puzzles without a valid code, and dialogue that can never be
- * reached. Errors block a playtest. Warnings only advise.
+ * Finds the problems that would stop a story from being played or finished: missing endings, links
+ * to objects or flags that do not exist, puzzles without a valid code, and dialogue that can never
+ * be reached. Errors block a playtest. Warnings only advise.
  */
 
 import { SIGIL_CODE, type Entity, type Story } from "./model";
@@ -69,7 +69,9 @@ export const storyErrors = (story: Story) =>
   inspectStory(story).filter((issue) => issue.severity === "error");
 
 // --- Dialogue ---
-/** Checks one conversation: every node reachable from the opening, every link and reference real. */
+/**
+ * Checks one conversation: every node reachable from the opening, every link and reference real.
+ */
 function inspectDialogue(
   e: Entity,
   items: Set<string>,

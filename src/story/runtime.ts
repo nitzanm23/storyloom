@@ -110,9 +110,9 @@ export function interactStory(
 
 // --- Conversations ---
 /**
- * The player picks choice `choiceId` in the open conversation. A locked choice does nothing. A choice
- * can give an item and set a flag, then moves to its next node or, with none, ends the conversation
- * and sets the object's own flag.
+ * The player picks choice `choiceId` in the open conversation. A locked choice does nothing. A
+ * choice can give an item and set a flag, then moves to its next node or, with none, ends the
+ * conversation and sets the object's own flag.
  */
 export function choose(story: Story, s: Session, choiceId: string): Session {
   if (s.ending) return s;
@@ -147,7 +147,9 @@ export function enterSigils(s: Session, attempt: string): Session {
   return { ...s, attempt: attempt.slice(0, 8), message: "" };
 }
 
-/** Tries the entered sequence. Right, and the puzzle closes and sets its flag. Wrong, and it clears. */
+/**
+ * Tries the entered sequence. Right, and the puzzle closes and sets its flag. Wrong, and it clears.
+ */
 export function solvePuzzle(story: Story, s: Session): Session {
   const e = findEntity(story, s.active);
   if (

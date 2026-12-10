@@ -10,7 +10,10 @@ import { box, mesh } from "./models";
 
 export interface Ambience {
   setNight(night: number): void;
-  /** Moves the clouds, birds, and fireflies. `t` is seconds since start, `dt` seconds since the last frame. */
+  /**
+   * Moves the clouds, birds, and fireflies. `t` is seconds since start, `dt` seconds since the last
+   * frame.
+   */
   animate(t: number, dt: number): void;
 }
 

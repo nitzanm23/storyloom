@@ -198,7 +198,10 @@ export const removeChoice = (
   );
 
 // --- Field cleanup ---
-/** A flag name as typed, reduced to what a flag allows: lowercase letters first, then a-z, 0-9, _ and -. */
+/**
+ * A flag name as typed, reduced to what a flag allows: lowercase letters first, then a-z, 0-9, _
+ * and -.
+ */
 export const cleanFlag = (s: string) =>
   s
     .toLowerCase()

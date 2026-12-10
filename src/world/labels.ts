@@ -2,8 +2,8 @@
  * StoryLoom: object labels.
  *
  * A name tag floating over each story object the player can visit. The tags are real HTML buttons
- * placed over the 3D view every frame, so they stay sharp, can be reached with the keyboard, and are
- * read by screen readers. Clicking a tag walks the player to that object.
+ * placed over the 3D view every frame, so they stay sharp, can be reached with the keyboard, and
+ * are read by screen readers. Clicking a tag walks the player to that object.
  */
 
 import * as T from "three";
@@ -25,7 +25,10 @@ export interface LabelOptions {
   collected: string[];
 }
 
-/** Creates the label layer inside `host`. `onVisit` runs with an object's id when its tag is clicked. */
+/**
+ * Creates the label layer inside `host`. `onVisit` runs with an object's id when its tag is
+ * clicked.
+ */
 export function createLabels(
   host: HTMLElement,
   onVisit: (id: string) => void,

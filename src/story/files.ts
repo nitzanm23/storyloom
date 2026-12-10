@@ -32,7 +32,10 @@ export function downloadStory(story: Story): void {
 }
 
 // --- Import ---
-/** Reads and checks a story file. Throws an Error with a message for the person when it is not valid. */
+/**
+ * Reads and checks a story file. Throws an Error with a message for the person when it is not
+ * valid.
+ */
 export async function readStoryFile(file: File): Promise<Story> {
   if (file.size > MAX_FILE_SIZE)
     throw new Error("Choose a story file under 250 KB.");

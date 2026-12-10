@@ -1,11 +1,11 @@
 /**
  * StoryLoom: smaller screens.
  *
- * Narrower desktops pull everything closer. Under 1000 px the journal becomes a short card under the
- * island. On phones the header and footer shrink, the toolbar and add tray sit at the
- * bottom, and the editing panels and story moments rise from the bottom as sheets. On the smallest
- * phones the header shrinks to fit one row, and phones held sideways keep the desktop arrangement in
- * a shorter frame.
+ * Narrower desktops pull everything closer. Under 1000 px the journal becomes a short card under
+ * the island. On phones the header and footer shrink, the toolbar and add tray sit at the bottom,
+ * and the editing panels and story moments rise from the bottom as sheets. On the smallest phones
+ * the header shrinks to fit one row, and phones held sideways keep the desktop arrangement in a
+ * shorter frame.
  */
 
 /* ========== NARROW DESKTOP ========== */
@@ -504,7 +504,9 @@
   }
 }
 
-/* Under 360 px the mode switch shows its words without icons, so the four round buttons still fit */
+/*
+ * Under 360 px the mode switch shows its words without icons, so the four round buttons still fit
+ */
 @media (max-width: 360px) {
   .mode-switch svg {
     display: none;

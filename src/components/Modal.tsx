@@ -27,8 +27,8 @@ export function Modal({ open, labelledBy, onClose, children }: Props) {
   }, [open]);
 
   return (
-    // The backdrop click only adds a way for the mouse: keyboard users close the dialog with Escape,
-    // which the browser handles, so the element needs no key listener of its own
+    // The backdrop click only adds a way for the mouse: keyboard users close the dialog with
+    // Escape, which the browser handles, so the element needs no key listener of its own
     // eslint-disable-next-line jsx-a11y-x/click-events-have-key-events, jsx-a11y-x/no-noninteractive-element-interactions
     <dialog
       ref={dialog}

@@ -52,7 +52,9 @@ export function createInput(
   const point = new T.Vector3();
   let down = { x: 0, y: 0 };
 
-  /** Casts a ray from the camera through the pointer and returns where it meets the ground plane. */
+  /**
+   * Casts a ray from the camera through the pointer and returns where it meets the ground plane.
+   */
   function aim(event: PointerEvent): Point | null {
     const r = host.getBoundingClientRect();
     pointer.set(

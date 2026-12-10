@@ -1,8 +1,8 @@
 /**
  * StoryLoom: island layout.
  *
- * The fixed landscape every story is told on, as plain numbers: the main island, the small islet and
- * the bridge between them, the pond and trees the player walks around, and the path finder that
+ * The fixed landscape every story is told on, as plain numbers: the main island, the small islet
+ * and the bridge between them, the pond and trees the player walks around, and the path finder that
  * plans a walk around them. The 3D world draws this layout. The story checks use it to keep objects
  * on solid ground. Nothing here depends on Three.js.
  */
@@ -29,7 +29,9 @@ export const OBSTACLES = [
   { x: 1.8, z: 4.8, r: 0.4 },
 ];
 
-/** Trees drawn on the landscape: x, z, and scale. The first six near the path are also obstacles. */
+/**
+ * Trees drawn on the landscape: x, z, and scale. The first six near the path are also obstacles.
+ */
 export const TREES = [
   [-5, -0.7, 1.1],
   [-4.8, -3.4, 1.05],
@@ -99,10 +101,10 @@ const DIRECTIONS = [
 ] as const;
 
 /**
- * A walk from `start` to `goal` around every obstacle, as a list of points to pass through, ending at
- * `goal`. Uses A* on a grid of 0.35-unit cells. A diagonal step is allowed only when both straight
- * steps beside it are open, so a walk never cuts a corner of the pond. Returns [] when the goal is
- * not walkable or cannot be reached.
+ * A walk from `start` to `goal` around every obstacle, as a list of points to pass through, ending
+ * at `goal`. Uses A* on a grid of 0.35-unit cells. A diagonal step is allowed only when both
+ * straight steps beside it are open, so a walk never cuts a corner of the pond. Returns [] when the
+ * goal is not walkable or cannot be reached.
  */
 export function findPath(start: Point, goal: Point, bridge = false): Point[] {
   if (!walkable(goal, bridge)) return [];
@@ -145,7 +147,9 @@ export function findPath(start: Point, goal: Point, bridge = false): Point[] {
   return [];
 }
 
-/** Follows the parent links back from the reached cell to the start, then ends at the exact goal. */
+/**
+ * Follows the parent links back from the reached cell to the start, then ends at the exact goal.
+ */
 function traceBack(
   reached: Point,
   source: Point,

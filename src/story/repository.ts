@@ -21,7 +21,10 @@ export interface LoadResult {
 export interface StoryRepository {
   /** The saved story, or the demo story on a first visit or when the saved copy is unreadable. */
   load(): LoadResult;
-  /** Saves the story. Returns false when the browser refuses, for example in a full or private store. */
+  /**
+   * Saves the story. Returns false when the browser refuses, for example in a full or private
+   * store.
+   */
   save(story: Story): boolean;
 }
 

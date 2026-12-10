@@ -1,9 +1,9 @@
 /**
  * StoryLoom: workshop fields.
  *
- * The form fields the workshop is built from. Text fields keep a draft while typing and save on blur,
- * so one sentence becomes one undo step instead of one per letter. A required field that is cleared
- * goes back to its last value.
+ * The form fields the workshop is built from. Text fields keep a draft while typing and save on
+ * blur, so one sentence becomes one undo step instead of one per letter. A required field that is
+ * cleared goes back to its last value.
  */
 
 import { useId, useState, type ReactNode } from "react";

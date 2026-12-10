@@ -2,10 +2,10 @@
  * StoryLoom: world engine.
  *
  * Puts the 3D world together and runs it: the renderer, camera, light, landscape, ambience, player,
- * story objects, labels, and input, then one animation loop that moves everything and draws a frame.
- * React talks to the engine through two things only: update(state) with what the app wants shown,
- * and the events the engine reports back (a click to place, an object reached, a message). The
- * engine never changes the story itself.
+ * story objects, labels, and input, then one animation loop that moves everything and draws a
+ * frame. React talks to the engine through two things only: update(state) with what the app wants
+ * shown, and the events the engine reports back (a click to place, an object reached, a message).
+ * The engine never changes the story itself.
  */
 
 import * as T from "three";

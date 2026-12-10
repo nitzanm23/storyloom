@@ -3,8 +3,8 @@
  *
  * Everything about the screen that is not the story or the playthrough: which object is selected,
  * what is being placed or moved, which creating panel is open, whether the journal is open, which
- * dialog is open, the current message, day or night, sound, and motion preferences. A reducer keeps every
- * change in one place and easy to test.
+ * dialog is open, the current message, day or night, sound, and motion preferences. A reducer keeps
+ * every change in one place and easy to test.
  */
 
 import { THEMES, type EntityKind, type Theme } from "../story/model";
@@ -53,7 +53,9 @@ export type WorkspaceAction =
   | { type: "worldReady" }
   | { type: "worldError"; message: string };
 
-/** The workspace on load, respecting the system's reduced motion setting and the saved sound choice. */
+/**
+ * The workspace on load, respecting the system's reduced motion setting and the saved sound choice.
+ */
 export function initialWorkspace(
   reducedMotion = false,
   sound = false,
@@ -148,6 +150,8 @@ export function workspaceReducer(
   }
 }
 
-/** The time of day to show: the player's choice for this theme, or the theme's own starting light. */
+/**
+ * The time of day to show: the player's choice for this theme, or the theme's own starting light.
+ */
 export const nightFor = (state: Workspace, theme: Theme) =>
   state.night?.theme === theme ? state.night.value : THEMES[theme].night;

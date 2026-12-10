@@ -2,8 +2,8 @@
  * StoryLoom: story objects in the world.
  *
  * Draws the objects a story places on the island, rebuilding them only when an object is added,
- * removed, moved, resized, or renamed. In Create mode it also shows a ring under the selected object
- * and a see-through preview of the object about to be placed.
+ * removed, moved, resized, or renamed. In Create mode it also shows a ring under the selected
+ * object and a see-through preview of the object about to be placed.
  */
 
 import * as T from "three";

@@ -1,10 +1,10 @@
 /**
  * StoryLoom: story file parser.
  *
- * Turns unknown data, from an imported file or saved progress, into a Story the app can trust. Every
- * field is checked for its type, length, and range, every id for its format, and every position for
- * solid ground. Anything else in the file is dropped, so the app only ever holds the declared model.
- * Story text is only ever shown as text. Nothing in a file is run as code.
+ * Turns unknown data, from an imported file or saved progress, into a Story the app can trust.
+ * Every field is checked for its type, length, and range, every id for its format, and every
+ * position for solid ground. Anything else in the file is dropped, so the app only ever holds the
+ * declared model. Story text is only ever shown as text. Nothing in a file is run as code.
  */
 
 import { BOUNDS, walkable } from "../island/layout";
@@ -23,7 +23,9 @@ import {
   type Story,
 } from "./model";
 
-/** Thrown when data is not a valid story. Its message is written for the person importing the file. */
+/**
+ * Thrown when data is not a valid story. Its message is written for the person importing the file.
+ */
 export class StoryFormatError extends Error {
   constructor() {
     super(
@@ -73,7 +75,9 @@ const uniqueIds = (list: Data[]) =>
   new Set(list.map((item) => item.id)).size === list.length;
 
 // --- Parsing ---
-/** Checks `value` and returns a clean copy of the story. Throws StoryFormatError if anything is off. */
+/**
+ * Checks `value` and returns a clean copy of the story. Throws StoryFormatError if anything is off.
+ */
 export function parseStory(value: unknown): Story {
   if (
     !isRecord(value) ||

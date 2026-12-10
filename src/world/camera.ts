@@ -1,10 +1,11 @@
 /**
  * StoryLoom: camera.
  *
- * A perspective camera that orbits the island. The player can drag to look around and scroll to zoom
- * within limits that keep the island in view. The field of view widens on narrow screens so the whole
- * island and its islet always fit across. On wide screens the view shifts right to leave room for the
- * journal on the left. On upright screens it shifts up to leave room for the cards below.
+ * A perspective camera that orbits the island. The player can drag to look around and scroll to
+ * zoom within limits that keep the island in view. The field of view widens on narrow screens so
+ * the whole island and its islet always fit across. On wide screens the view shifts right to leave
+ * room for the journal on the left. On upright screens it shifts up to leave room for the cards
+ * below.
  */
 
 import * as T from "three";

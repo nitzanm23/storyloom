@@ -1,9 +1,9 @@
 /**
  * StoryLoom: story model.
  *
- * The types every part of the app shares: a story, the objects placed on the island, their dialogue,
- * and a play session. Also the limits a story must stay within and the factories that create new
- * stories, objects, choices, and sessions. Nothing here knows about React or Three.js.
+ * The types every part of the app shares: a story, the objects placed on the island, their
+ * dialogue, and a play session. Also the limits a story must stay within and the factories that
+ * create new stories, objects, choices, and sessions. Nothing here knows about React or Three.js.
  */
 
 // --- Places on the island ---
@@ -92,7 +92,10 @@ const KIND_DEFAULTS: Record<EntityKind, { name: string; behavior: Behavior }> =
   };
 
 // --- Puzzle sigils ---
-/** The four sigils a puzzle sequence is made of. A puzzle's code stores their numbers, such as "314". */
+/**
+ * The four sigils a puzzle sequence is made of. A puzzle's code stores their numbers, such as
+ * "314".
+ */
 export const SIGILS = [
   { n: "1", icon: "☾", label: "Moon" },
   { n: "2", icon: "✦", label: "Star" },
